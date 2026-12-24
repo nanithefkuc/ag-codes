@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-24
+
 ### Added
 
 - Genus-0 projective-line adaptation `rational::RationalCode<F>` over `grs-codec` with zero-dimension endpoint support, exact odd-characteristic duality, coordinate operations, affine/Möbius/two-branch hard Guruswami–Sudan list decoding, and affine/Möbius/support-disjoint (`curve`) Kötter–Vardy soft list decoding.
