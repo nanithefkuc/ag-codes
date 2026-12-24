@@ -1,0 +1,1101 @@
+pub mod ag_codes
+pub mod ag_codes::code
+pub struct ag_codes::code::DifferentialCode<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> ag_codes::code::DifferentialCode<F>
+pub fn ag_codes::code::DifferentialCode<F>::basis_encoder(&self) -> core::result::Result<ag_codes::encode::BasisEncoder<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::check_space(&self, ag_codes::params::Limits) -> core::result::Result<funcfield::space::rr::RiemannRochSpace<F>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::default_information_set(&self) -> alloc::vec::Vec<usize>
+pub fn ag_codes::code::DifferentialCode<F>::designed_distance(&self) -> usize
+pub fn ag_codes::code::DifferentialCode<F>::divisor(&self) -> &funcfield::divisor::Divisor<F>
+pub fn ag_codes::code::DifferentialCode<F>::divisor_degree(&self) -> i64
+pub fn ag_codes::code::DifferentialCode<F>::dual(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::EvaluationCode<F>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::evaluation_plan(&self, ag_codes::params::Limits) -> core::result::Result<funcfield::space::eval::EvaluationPlan<F>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::field(&self) -> &funcfield::field::unified::FunctionField<F>
+pub fn ag_codes::code::DifferentialCode<F>::new(&funcfield::field::unified::FunctionField<F>, alloc::vec::Vec<funcfield::place::place::RationalPlace<F>>, funcfield::divisor::Divisor<F>, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::one_point(&funcfield::field::unified::FunctionField<F>, alloc::vec::Vec<funcfield::place::place::RationalPlace<F>>, funcfield::place::place::RationalPlace<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::one_point_basis(&self, ag_codes::params::Limits) -> core::result::Result<funcfield::space::one_point::OnePointBasis<F>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::one_point_pole(&self) -> core::option::Option<(&funcfield::place::place::RationalPlace<F>, usize)>
+pub fn ag_codes::code::DifferentialCode<F>::permute(&self, &[usize], ag_codes::params::Limits) -> core::result::Result<(Self, linear_code::operations::CoordinateMap), ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::places(&self) -> &[funcfield::place::place::RationalPlace<F>]
+pub fn ag_codes::code::DifferentialCode<F>::puncture(&self, &[usize], ag_codes::params::Limits) -> core::result::Result<(linear_code::code::Closure<Self>, linear_code::operations::CoordinateMap), ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::recovery_plan(&self, &[usize], bool) -> core::result::Result<ag_codes::recover::RecoveryPlan<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::residue_representation(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::ResidueRepresentation<F>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::residue_representation_with(&self, funcfield::differential::SimplePoleDifferential<F>, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::ResidueRepresentation<F>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::shorten(&self, &[usize], ag_codes::params::Limits) -> core::result::Result<(linear_code::code::Closure<Self>, linear_code::operations::CoordinateMap), ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::systematic(&self, &[usize]) -> core::result::Result<ag_codes::encode::SystematicEncoder<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::code::DifferentialCode<F>::to_dense(&self) -> core::result::Result<linear_code::matrix::dense::DenseCode<F>, ag_codes::error::Error>
+impl<F: core::clone::Clone + fgf::field::FieldBuffer> core::clone::Clone for ag_codes::code::DifferentialCode<F>
+pub fn ag_codes::code::DifferentialCode<F>::clone(&self) -> Self
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::code::DifferentialCode<F>
+pub fn ag_codes::code::DifferentialCode<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F: fgf::field::FieldBuffer> linear_code::code::Code for ag_codes::code::DifferentialCode<F>
+pub type ag_codes::code::DifferentialCode<F>::Field = F
+pub fn ag_codes::code::DifferentialCode<F>::length(&self) -> usize
+impl<F: fgf::field::FieldBuffer> linear_code::code::Dimension for ag_codes::code::DifferentialCode<F>
+pub fn ag_codes::code::DifferentialCode<F>::dimension(&self) -> usize
+impl<F: fgf::field::FieldBuffer> linear_code::code::Membership for ag_codes::code::DifferentialCode<F>
+pub type ag_codes::code::DifferentialCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::code::DifferentialCode<F>::Workspace = ag_codes::code::DifferentialWorkspace<F>
+pub fn ag_codes::code::DifferentialCode<F>::contains(&self, &[fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<bool, Self::Error>
+pub fn ag_codes::code::DifferentialCode<F>::membership_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::code::Syndrome for ag_codes::code::DifferentialCode<F>
+pub type ag_codes::code::DifferentialCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::code::DifferentialCode<F>::Workspace = ag_codes::code::DifferentialWorkspace<F>
+pub fn ag_codes::code::DifferentialCode<F>::check_count(&self) -> usize
+pub fn ag_codes::code::DifferentialCode<F>::syndrome_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::code::DifferentialCode<F>::syndrome_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::decode::ErasureDecoder for ag_codes::code::DifferentialCode<F>
+pub type ag_codes::code::DifferentialCode<F>::Code = ag_codes::code::DifferentialCode<F>
+pub type ag_codes::code::DifferentialCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::code::DifferentialCode<F>::Report = ag_codes::recover::RecoveryReport
+pub type ag_codes::code::DifferentialCode<F>::Workspace = ag_codes::code::DifferentialWorkspace<F>
+pub fn ag_codes::code::DifferentialCode<F>::code(&self) -> &Self::Code
+pub fn ag_codes::code::DifferentialCode<F>::erasure_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+pub fn ag_codes::code::DifferentialCode<F>::recover_into(&self, &[fgf::field::Elem<F>], &[usize], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<Self::Report, Self::Error>
+impl<F> core::marker::Freeze for ag_codes::code::DifferentialCode<F> where alloc::rcs::arc::Arc<DiffInner<F>>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::code::DifferentialCode<F> where alloc::rcs::arc::Arc<DiffInner<F>>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::code::DifferentialCode<F> where alloc::rcs::arc::Arc<DiffInner<F>>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::code::DifferentialCode<F> where alloc::rcs::arc::Arc<DiffInner<F>>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::code::DifferentialCode<F> where alloc::rcs::arc::Arc<DiffInner<F>>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::code::DifferentialCode<F> where alloc::rcs::arc::Arc<DiffInner<F>>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::code::DifferentialCode<F> where alloc::rcs::arc::Arc<DiffInner<F>>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::code::DifferentialWorkspace<F: fgf::field::FieldBuffer>
+impl<F: core::fmt::Debug + fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::code::DifferentialWorkspace<F>
+pub fn ag_codes::code::DifferentialWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::code::DifferentialWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::code::DifferentialWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::code::DifferentialWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::code::DifferentialWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::code::DifferentialWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::code::DifferentialWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::code::DifferentialWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::code::EvaluationCode<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> ag_codes::code::EvaluationCode<F>
+pub fn ag_codes::code::EvaluationCode<F>::apery_encoder(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::encode::AperyEncoder<'_, F>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::basis_encoder(&self) -> core::result::Result<ag_codes::encode::BasisEncoder<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::default_information_set(&self) -> core::result::Result<alloc::vec::Vec<usize>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::designed_distance(&self) -> usize
+pub fn ag_codes::code::EvaluationCode<F>::divisor(&self) -> &funcfield::divisor::Divisor<F>
+pub fn ag_codes::code::EvaluationCode<F>::divisor_degree(&self) -> i64
+pub fn ag_codes::code::EvaluationCode<F>::dual(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::DifferentialCode<F>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::evaluate_function_into(&self, &funcfield::space::coords::Coordinates<F>, &mut funcfield::space::eval::EvaluationWorkspace<F>, &mut [fgf::field::Elem<F>]) -> core::result::Result<(), ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::evaluation_plan(&self) -> &funcfield::space::eval::EvaluationPlan<F>
+pub fn ag_codes::code::EvaluationCode<F>::field(&self) -> &funcfield::field::unified::FunctionField<F>
+pub fn ag_codes::code::EvaluationCode<F>::independent_basis_indices(&self) -> &[usize]
+pub fn ag_codes::code::EvaluationCode<F>::is_evaluation_injective(&self) -> bool
+pub fn ag_codes::code::EvaluationCode<F>::new(&funcfield::field::unified::FunctionField<F>, alloc::vec::Vec<funcfield::place::place::RationalPlace<F>>, funcfield::divisor::Divisor<F>, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::one_point(&funcfield::field::unified::FunctionField<F>, alloc::vec::Vec<funcfield::place::place::RationalPlace<F>>, funcfield::place::place::RationalPlace<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::one_point_basis(&self, ag_codes::params::Limits) -> core::result::Result<funcfield::space::one_point::OnePointBasis<F>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::one_point_pole(&self) -> core::option::Option<(&funcfield::place::place::RationalPlace<F>, usize)>
+pub fn ag_codes::code::EvaluationCode<F>::permute(&self, &[usize], ag_codes::params::Limits) -> core::result::Result<(Self, linear_code::operations::CoordinateMap), ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::places(&self) -> &[funcfield::place::place::RationalPlace<F>]
+pub fn ag_codes::code::EvaluationCode<F>::puncture(&self, &[usize], ag_codes::params::Limits) -> core::result::Result<(linear_code::code::Closure<Self>, linear_code::operations::CoordinateMap), ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::recovery_plan(&self, &[usize], bool) -> core::result::Result<ag_codes::recover::RecoveryPlan<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::shorten(&self, &[usize], ag_codes::params::Limits) -> core::result::Result<(linear_code::code::Closure<Self>, linear_code::operations::CoordinateMap), ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::space(&self) -> &funcfield::space::rr::RiemannRochSpace<F>
+pub fn ag_codes::code::EvaluationCode<F>::systematic(&self, &[usize]) -> core::result::Result<ag_codes::encode::SystematicEncoder<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::to_dense(&self) -> core::result::Result<linear_code::matrix::dense::DenseCode<F>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::to_rational_code(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::rational::RationalBridge<F>, ag_codes::error::Error>
+impl<F: core::clone::Clone + fgf::field::FieldBuffer> core::clone::Clone for ag_codes::code::EvaluationCode<F>
+pub fn ag_codes::code::EvaluationCode<F>::clone(&self) -> Self
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::code::EvaluationCode<F>
+pub fn ag_codes::code::EvaluationCode<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F: fgf::field::FieldBuffer> linear_code::code::Code for ag_codes::code::EvaluationCode<F>
+pub type ag_codes::code::EvaluationCode<F>::Field = F
+pub fn ag_codes::code::EvaluationCode<F>::length(&self) -> usize
+impl<F: fgf::field::FieldBuffer> linear_code::code::Dimension for ag_codes::code::EvaluationCode<F>
+pub fn ag_codes::code::EvaluationCode<F>::dimension(&self) -> usize
+impl<F: fgf::field::FieldBuffer> linear_code::code::Membership for ag_codes::code::EvaluationCode<F>
+pub type ag_codes::code::EvaluationCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::code::EvaluationCode<F>::Workspace = ag_codes::code::EvaluationWorkspace<F>
+pub fn ag_codes::code::EvaluationCode<F>::contains(&self, &[fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<bool, Self::Error>
+pub fn ag_codes::code::EvaluationCode<F>::membership_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::code::Syndrome for ag_codes::code::EvaluationCode<F>
+pub type ag_codes::code::EvaluationCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::code::EvaluationCode<F>::Workspace = ag_codes::code::EvaluationWorkspace<F>
+pub fn ag_codes::code::EvaluationCode<F>::check_count(&self) -> usize
+pub fn ag_codes::code::EvaluationCode<F>::syndrome_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::code::EvaluationCode<F>::syndrome_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::decode::ErasureDecoder for ag_codes::code::EvaluationCode<F>
+pub type ag_codes::code::EvaluationCode<F>::Code = ag_codes::code::EvaluationCode<F>
+pub type ag_codes::code::EvaluationCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::code::EvaluationCode<F>::Report = ag_codes::recover::RecoveryReport
+pub type ag_codes::code::EvaluationCode<F>::Workspace = ag_codes::code::EvaluationWorkspace<F>
+pub fn ag_codes::code::EvaluationCode<F>::code(&self) -> &Self::Code
+pub fn ag_codes::code::EvaluationCode<F>::erasure_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+pub fn ag_codes::code::EvaluationCode<F>::recover_into(&self, &[fgf::field::Elem<F>], &[usize], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<Self::Report, Self::Error>
+impl<F> core::marker::Freeze for ag_codes::code::EvaluationCode<F> where alloc::rcs::arc::Arc<EvalInner<F>>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::code::EvaluationCode<F> where alloc::rcs::arc::Arc<EvalInner<F>>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::code::EvaluationCode<F> where alloc::rcs::arc::Arc<EvalInner<F>>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::code::EvaluationCode<F> where alloc::rcs::arc::Arc<EvalInner<F>>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::code::EvaluationCode<F> where alloc::rcs::arc::Arc<EvalInner<F>>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::code::EvaluationCode<F> where alloc::rcs::arc::Arc<EvalInner<F>>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::code::EvaluationCode<F> where alloc::rcs::arc::Arc<EvalInner<F>>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::code::EvaluationWorkspace<F: fgf::field::FieldBuffer>
+impl<F: core::fmt::Debug + fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::code::EvaluationWorkspace<F>
+pub fn ag_codes::code::EvaluationWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::code::EvaluationWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::code::EvaluationWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::code::EvaluationWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::code::EvaluationWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::code::EvaluationWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::code::EvaluationWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::code::EvaluationWorkspace<F> where core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::code::ResidueRepresentation<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> ag_codes::code::ResidueRepresentation<F>
+pub const fn ag_codes::code::ResidueRepresentation<F>::differential(&self) -> &funcfield::differential::SimplePoleDifferential<F>
+pub const fn ag_codes::code::ResidueRepresentation<F>::primal(&self) -> &ag_codes::code::EvaluationCode<F>
+pub fn ag_codes::code::ResidueRepresentation<F>::scales(&self) -> &[fgf::field::Elem<F>]
+impl<F: core::clone::Clone + fgf::field::FieldBuffer> core::clone::Clone for ag_codes::code::ResidueRepresentation<F>
+pub fn ag_codes::code::ResidueRepresentation<F>::clone(&self) -> Self
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::code::ResidueRepresentation<F>
+pub fn ag_codes::code::ResidueRepresentation<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::code::ResidueRepresentation<F> where funcfield::differential::SimplePoleDifferential<F>: core::marker::Freeze, ag_codes::code::EvaluationCode<F>: core::marker::Freeze, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::code::ResidueRepresentation<F> where funcfield::differential::SimplePoleDifferential<F>: core::marker::Send, ag_codes::code::EvaluationCode<F>: core::marker::Send, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::code::ResidueRepresentation<F> where funcfield::differential::SimplePoleDifferential<F>: core::marker::Sync, ag_codes::code::EvaluationCode<F>: core::marker::Sync, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::code::ResidueRepresentation<F> where funcfield::differential::SimplePoleDifferential<F>: core::marker::Unpin, ag_codes::code::EvaluationCode<F>: core::marker::Unpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::code::ResidueRepresentation<F> where funcfield::differential::SimplePoleDifferential<F>: core::marker::UnsafeUnpin, ag_codes::code::EvaluationCode<F>: core::marker::UnsafeUnpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::code::ResidueRepresentation<F> where funcfield::differential::SimplePoleDifferential<F>: core::panic::unwind_safe::RefUnwindSafe, ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::RefUnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::code::ResidueRepresentation<F> where funcfield::differential::SimplePoleDifferential<F>: core::panic::unwind_safe::UnwindSafe, ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::UnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::UnwindSafe
+pub mod ag_codes::construction
+pub fn ag_codes::construction::hermitian_differential<F: fgf::field::FieldBuffer>(usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::DifferentialCode<F>, ag_codes::error::Error>
+pub fn ag_codes::construction::hermitian_evaluation<F: fgf::field::FieldBuffer>(usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::EvaluationCode<F>, ag_codes::error::Error>
+pub fn ag_codes::construction::norm_trace_differential<F: fgf::field::FieldBuffer>(usize, usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::DifferentialCode<F>, ag_codes::error::Error>
+pub fn ag_codes::construction::norm_trace_evaluation<F: fgf::field::FieldBuffer>(usize, usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::EvaluationCode<F>, ag_codes::error::Error>
+pub fn ag_codes::construction::one_point_on_curve_differential<F: fgf::field::FieldBuffer>(&funcfield::curves::family::Curve<F>, usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::DifferentialCode<F>, ag_codes::error::Error>
+pub fn ag_codes::construction::one_point_on_curve_evaluation<F: fgf::field::FieldBuffer>(&funcfield::curves::family::Curve<F>, usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::EvaluationCode<F>, ag_codes::error::Error>
+pub fn ag_codes::construction::suzuki_differential<F: fgf::field::FieldBuffer>(usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::DifferentialCode<F>, ag_codes::error::Error>
+pub fn ag_codes::construction::suzuki_evaluation<F: fgf::field::FieldBuffer>(usize, ag_codes::params::Limits) -> core::result::Result<ag_codes::code::EvaluationCode<F>, ag_codes::error::Error>
+pub mod ag_codes::decode
+pub struct ag_codes::decode::DecodeReport
+impl ag_codes::decode::DecodeReport
+pub const fn ag_codes::decode::DecodeReport::erasures(&self) -> usize
+pub const fn ag_codes::decode::DecodeReport::unflagged_errors(&self) -> usize
+impl core::clone::Clone for ag_codes::decode::DecodeReport
+pub fn ag_codes::decode::DecodeReport::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::decode::DecodeReport
+impl core::cmp::Eq for ag_codes::decode::DecodeReport
+pub fn ag_codes::decode::DecodeReport::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::decode::DecodeReport
+pub fn ag_codes::decode::DecodeReport::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::decode::DecodeReport
+pub fn ag_codes::decode::DecodeReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ag_codes::decode::DecodeReport
+pub fn ag_codes::decode::DecodeReport::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ag_codes::decode::DecodeReport
+impl core::marker::StructuralPartialEq for ag_codes::decode::DecodeReport
+impl core::marker::Freeze for ag_codes::decode::DecodeReport
+impl core::marker::Send for ag_codes::decode::DecodeReport
+impl core::marker::Sync for ag_codes::decode::DecodeReport
+impl core::marker::Unpin for ag_codes::decode::DecodeReport
+impl core::marker::UnsafeUnpin for ag_codes::decode::DecodeReport
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::decode::DecodeReport
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::decode::DecodeReport
+pub struct ag_codes::decode::EcpCertificate
+impl ag_codes::decode::EcpCertificate
+pub const fn ag_codes::decode::EcpCertificate::certified_radius(&self) -> usize
+pub const fn ag_codes::decode::EcpCertificate::designed_distance(&self) -> usize
+pub const fn ag_codes::decode::EcpCertificate::erasures(&self) -> usize
+pub const fn ag_codes::decode::EcpCertificate::locator_degree(&self) -> core::option::Option<usize>
+pub const fn ag_codes::decode::EcpCertificate::locator_dimension(&self) -> core::option::Option<usize>
+pub const fn ag_codes::decode::EcpCertificate::unique_ball_radius(&self) -> usize
+impl core::clone::Clone for ag_codes::decode::EcpCertificate
+pub fn ag_codes::decode::EcpCertificate::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::decode::EcpCertificate
+impl core::cmp::Eq for ag_codes::decode::EcpCertificate
+pub fn ag_codes::decode::EcpCertificate::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::decode::EcpCertificate
+pub fn ag_codes::decode::EcpCertificate::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::decode::EcpCertificate
+pub fn ag_codes::decode::EcpCertificate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ag_codes::decode::EcpCertificate
+pub fn ag_codes::decode::EcpCertificate::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ag_codes::decode::EcpCertificate
+impl core::marker::StructuralPartialEq for ag_codes::decode::EcpCertificate
+impl core::marker::Freeze for ag_codes::decode::EcpCertificate
+impl core::marker::Send for ag_codes::decode::EcpCertificate
+impl core::marker::Sync for ag_codes::decode::EcpCertificate
+impl core::marker::Unpin for ag_codes::decode::EcpCertificate
+impl core::marker::UnsafeUnpin for ag_codes::decode::EcpCertificate
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::decode::EcpCertificate
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::decode::EcpCertificate
+pub struct ag_codes::decode::EcpDecoder<C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+impl<C: linear_code::code::Code> ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub fn ag_codes::decode::EcpDecoder<C>::certificate(&self, usize) -> core::option::Option<ag_codes::decode::EcpCertificate>
+pub fn ag_codes::decode::EcpDecoder<C>::certified_radius(&self, usize) -> core::option::Option<usize>
+pub fn ag_codes::decode::EcpDecoder<C>::check_count(&self) -> usize
+pub const fn ag_codes::decode::EcpDecoder<C>::code(&self) -> &C
+pub fn ag_codes::decode::EcpDecoder<C>::decode_packed_batch_into(&self, &mut [&mut [u8]], &mut ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>>
+pub fn ag_codes::decode::EcpDecoder<C>::decode_packed_batch_par_into(&self, &mut [&mut [u8]], &mut [ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>]) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>> where C: core::marker::Sync, <C as linear_code::code::Code>::Field: core::marker::Send + core::marker::Sync
+pub fn ag_codes::decode::EcpDecoder<C>::decode_packed_batch_with_erasures_into(&self, &mut [&mut [u8]], &[&[usize]], &mut ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>>
+pub fn ag_codes::decode::EcpDecoder<C>::decode_packed_batch_with_erasures_par_into(&self, &mut [&mut [u8]], &[&[usize]], &mut [ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>]) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>> where C: core::marker::Sync, <C as linear_code::code::Code>::Field: core::marker::Send + core::marker::Sync
+pub fn ag_codes::decode::EcpDecoder<C>::decode_packed_into(&self, &mut [u8], &mut ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>) -> core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>
+pub fn ag_codes::decode::EcpDecoder<C>::decode_packed_with_erasures_into(&self, &mut [u8], &[usize], &mut ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>) -> core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>
+pub fn ag_codes::decode::EcpDecoder<C>::designed_distance(&self) -> usize
+pub fn ag_codes::decode::EcpDecoder<C>::max_erasures(&self) -> usize
+pub fn ag_codes::decode::EcpDecoder<C>::syndromes_packed_into<'w>(&self, &[u8], &'w mut ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>) -> &'w [fgf::field::Elem<<C as linear_code::code::Code>::Field>]
+pub fn ag_codes::decode::EcpDecoder<C>::unique_ball_radius(&self, usize) -> core::option::Option<usize>
+pub fn ag_codes::decode::EcpDecoder<C>::workspace(&self) -> core::result::Result<ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::decode::EcpDecoder<ag_codes::code::DifferentialCode<F>>
+pub fn ag_codes::decode::EcpDecoder<ag_codes::code::DifferentialCode<F>>::for_differential(ag_codes::code::DifferentialCode<F>, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::decode::EcpDecoder<ag_codes::code::DifferentialCode<F>>::for_differential_with_locators(ag_codes::code::DifferentialCode<F>, &[funcfield::divisor::Divisor<F>], ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::decode::EcpDecoder<ag_codes::code::EvaluationCode<F>>
+pub fn ag_codes::decode::EcpDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation(ag_codes::code::EvaluationCode<F>, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::decode::EcpDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation_with_locators(ag_codes::code::EvaluationCode<F>, &[funcfield::divisor::Divisor<F>], ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+impl<C: core::clone::Clone + linear_code::code::Code> core::clone::Clone for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer + core::clone::Clone
+pub fn ag_codes::decode::EcpDecoder<C>::clone(&self) -> Self
+impl<C: linear_code::code::Code> linear_code::decode::UniqueDecoder for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub type ag_codes::decode::EcpDecoder<C>::Code = C
+pub type ag_codes::decode::EcpDecoder<C>::Error = ag_codes::error::Error
+pub type ag_codes::decode::EcpDecoder<C>::Report = ag_codes::decode::DecodeReport
+pub type ag_codes::decode::EcpDecoder<C>::Workspace = ag_codes::decode::EcpWorkspace<<C as linear_code::code::Code>::Field>
+pub fn ag_codes::decode::EcpDecoder<C>::code(&self) -> &Self::Code
+pub fn ag_codes::decode::EcpDecoder<C>::decode_into(&self, &[fgf::field::Elem<<C as linear_code::code::Code>::Field>], &[usize], &mut [fgf::field::Elem<<C as linear_code::code::Code>::Field>], &mut Self::Workspace) -> core::result::Result<Self::Report, Self::Error>
+pub fn ag_codes::decode::EcpDecoder<C>::decode_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<C> core::fmt::Debug for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer, C: linear_code::code::Dimension + linear_code::code::Code
+pub fn ag_codes::decode::EcpDecoder<C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<C> core::marker::Freeze for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Freeze, key_equation_engine::curve::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Freeze
+impl<C> core::marker::Send for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Send, key_equation_engine::curve::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Send
+impl<C> core::marker::Sync for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Sync, key_equation_engine::curve::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Sync
+impl<C> core::marker::Unpin for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Unpin, key_equation_engine::curve::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Unpin
+impl<C> core::marker::UnsafeUnpin for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::UnsafeUnpin, key_equation_engine::curve::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::UnsafeUnpin
+impl<C> core::panic::unwind_safe::RefUnwindSafe for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::panic::unwind_safe::RefUnwindSafe, key_equation_engine::curve::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::panic::unwind_safe::RefUnwindSafe
+impl<C> core::panic::unwind_safe::UnwindSafe for ag_codes::decode::EcpDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::panic::unwind_safe::UnwindSafe, key_equation_engine::curve::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::decode::EcpWorkspace<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::decode::EcpWorkspace<F>
+pub fn ag_codes::decode::EcpWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::decode::EcpWorkspace<F> where key_equation_engine::curve::decoder::Workspace<F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::decode::EcpWorkspace<F> where key_equation_engine::curve::decoder::Workspace<F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::decode::EcpWorkspace<F> where key_equation_engine::curve::decoder::Workspace<F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::decode::EcpWorkspace<F> where key_equation_engine::curve::decoder::Workspace<F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::decode::EcpWorkspace<F> where key_equation_engine::curve::decoder::Workspace<F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::decode::EcpWorkspace<F> where key_equation_engine::curve::decoder::Workspace<F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::decode::EcpWorkspace<F> where key_equation_engine::curve::decoder::Workspace<F>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::decode::FengRaoDecoder<C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+impl<C: linear_code::code::Code> ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub const fn ag_codes::decode::FengRaoDecoder<C>::code(&self) -> &C
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_packed_batch_into(&self, &mut [&mut [u8]], &mut ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>>
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_packed_batch_par_into(&self, &mut [&mut [u8]], &mut [ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>]) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>> where C: core::marker::Sync, <C as linear_code::code::Code>::Field: core::marker::Send + core::marker::Sync
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_packed_batch_with_erasures_into(&self, &mut [&mut [u8]], &[&[usize]], &mut ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>>
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_packed_batch_with_erasures_par_into(&self, &mut [&mut [u8]], &[&[usize]], &mut [ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>]) -> alloc::vec::Vec<core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>> where C: core::marker::Sync, <C as linear_code::code::Code>::Field: core::marker::Send + core::marker::Sync
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_packed_into(&self, &mut [u8], &mut ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>) -> core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_packed_with_erasures_into(&self, &mut [u8], &[usize], &mut ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>) -> core::result::Result<ag_codes::decode::DecodeReport, ag_codes::error::Error>
+pub fn ag_codes::decode::FengRaoDecoder<C>::designed_distance(&self) -> usize
+pub fn ag_codes::decode::FengRaoDecoder<C>::max_erasures(&self) -> usize
+pub fn ag_codes::decode::FengRaoDecoder<C>::max_errors(&self) -> usize
+pub fn ag_codes::decode::FengRaoDecoder<C>::max_errors_for_erasures(&self, usize) -> core::option::Option<usize>
+pub fn ag_codes::decode::FengRaoDecoder<C>::workspace(&self) -> core::result::Result<ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::decode::FengRaoDecoder<ag_codes::code::DifferentialCode<F>>
+pub fn ag_codes::decode::FengRaoDecoder<ag_codes::code::DifferentialCode<F>>::for_differential(ag_codes::code::DifferentialCode<F>, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::decode::FengRaoDecoder<ag_codes::code::EvaluationCode<F>>
+pub fn ag_codes::decode::FengRaoDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation(ag_codes::code::EvaluationCode<F>, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+impl<C: core::clone::Clone + linear_code::code::Code> core::clone::Clone for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer + core::clone::Clone
+pub fn ag_codes::decode::FengRaoDecoder<C>::clone(&self) -> Self
+impl<C: linear_code::code::Code> linear_code::decode::UniqueDecoder for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub type ag_codes::decode::FengRaoDecoder<C>::Code = C
+pub type ag_codes::decode::FengRaoDecoder<C>::Error = ag_codes::error::Error
+pub type ag_codes::decode::FengRaoDecoder<C>::Report = ag_codes::decode::DecodeReport
+pub type ag_codes::decode::FengRaoDecoder<C>::Workspace = ag_codes::decode::FengRaoWorkspace<<C as linear_code::code::Code>::Field>
+pub fn ag_codes::decode::FengRaoDecoder<C>::code(&self) -> &Self::Code
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_into(&self, &[fgf::field::Elem<<C as linear_code::code::Code>::Field>], &[usize], &mut [fgf::field::Elem<<C as linear_code::code::Code>::Field>], &mut Self::Workspace) -> core::result::Result<Self::Report, Self::Error>
+pub fn ag_codes::decode::FengRaoDecoder<C>::decode_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<C> core::fmt::Debug for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer, C: linear_code::code::Dimension + linear_code::code::Code
+pub fn ag_codes::decode::FengRaoDecoder<C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<C> core::marker::Freeze for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Freeze, fengrao_engine::semigroup::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Freeze
+impl<C> core::marker::Send for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Send, fengrao_engine::semigroup::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Send
+impl<C> core::marker::Sync for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Sync, fengrao_engine::semigroup::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Sync
+impl<C> core::marker::Unpin for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Unpin, fengrao_engine::semigroup::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::Unpin
+impl<C> core::marker::UnsafeUnpin for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::UnsafeUnpin, fengrao_engine::semigroup::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::marker::UnsafeUnpin
+impl<C> core::panic::unwind_safe::RefUnwindSafe for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::panic::unwind_safe::RefUnwindSafe, fengrao_engine::semigroup::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::panic::unwind_safe::RefUnwindSafe
+impl<C> core::panic::unwind_safe::UnwindSafe for ag_codes::decode::FengRaoDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::panic::unwind_safe::UnwindSafe, fengrao_engine::semigroup::decoder::Decoder<<C as linear_code::code::Code>::Field>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::decode::FengRaoWorkspace<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::decode::FengRaoWorkspace<F>
+pub fn ag_codes::decode::FengRaoWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::decode::FengRaoWorkspace<F> where fengrao_engine::semigroup::workspace::Workspace<F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::decode::FengRaoWorkspace<F> where fengrao_engine::semigroup::workspace::Workspace<F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::decode::FengRaoWorkspace<F> where fengrao_engine::semigroup::workspace::Workspace<F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::decode::FengRaoWorkspace<F> where fengrao_engine::semigroup::workspace::Workspace<F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::decode::FengRaoWorkspace<F> where fengrao_engine::semigroup::workspace::Workspace<F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::decode::FengRaoWorkspace<F> where fengrao_engine::semigroup::workspace::Workspace<F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::decode::FengRaoWorkspace<F> where fengrao_engine::semigroup::workspace::Workspace<F>: core::panic::unwind_safe::UnwindSafe
+pub mod ag_codes::encode
+pub struct ag_codes::encode::AperyEncoder<'a, F: fgf::field::FieldBuffer>
+impl<'a, F: fgf::field::FieldBuffer> ag_codes::encode::AperyEncoder<'a, F>
+pub fn ag_codes::encode::AperyEncoder<'a, F>::independent_apery_indices(&self) -> &[usize]
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::encode::AperyEncoder<'_, F>
+pub fn ag_codes::encode::AperyEncoder<'_, F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F: fgf::field::FieldBuffer> linear_code::code::Encoder for ag_codes::encode::AperyEncoder<'_, F>
+pub type ag_codes::encode::AperyEncoder<'_, F>::Code = ag_codes::code::EvaluationCode<F>
+pub type ag_codes::encode::AperyEncoder<'_, F>::Error = ag_codes::error::Error
+pub type ag_codes::encode::AperyEncoder<'_, F>::Workspace = ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::AperyEncoder<'_, F>::code(&self) -> &Self::Code
+pub fn ag_codes::encode::AperyEncoder<'_, F>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::encode::AperyEncoder<'_, F>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<'a, F> core::marker::Freeze for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Freeze
+impl<'a, F> core::marker::Send for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Send
+impl<'a, F> core::marker::Sync for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Sync
+impl<'a, F> core::marker::Unpin for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Unpin
+impl<'a, F> core::marker::UnsafeUnpin for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::UnsafeUnpin
+impl<'a, F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::RefUnwindSafe
+impl<'a, F> core::panic::unwind_safe::UnwindSafe for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::encode::BasisEncoder<'a, C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+impl<'a, F: fgf::field::FieldBuffer> ag_codes::encode::BasisEncoder<'a, ag_codes::rational::RationalCode<F>>
+pub fn ag_codes::encode::BasisEncoder<'a, ag_codes::rational::RationalCode<F>>::extract_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut ag_codes::encode::EncodeWorkspace<F>) -> core::result::Result<(), ag_codes::error::Error>
+impl<C> core::fmt::Debug for ag_codes::encode::BasisEncoder<'_, C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer, C: linear_code::code::Dimension + linear_code::code::Code
+pub fn ag_codes::encode::BasisEncoder<'_, C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F: fgf::field::FieldBuffer> linear_code::code::Encoder for ag_codes::encode::BasisEncoder<'_, ag_codes::code::DifferentialCode<F>>
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::code::DifferentialCode<F>>::Code = ag_codes::code::DifferentialCode<F>
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::code::DifferentialCode<F>>::Error = ag_codes::error::Error
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::code::DifferentialCode<F>>::Workspace = ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::code::DifferentialCode<F>>::code(&self) -> &Self::Code
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::code::DifferentialCode<F>>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::code::DifferentialCode<F>>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::code::Encoder for ag_codes::encode::BasisEncoder<'_, ag_codes::code::EvaluationCode<F>>
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::code::EvaluationCode<F>>::Code = ag_codes::code::EvaluationCode<F>
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::code::EvaluationCode<F>>::Error = ag_codes::error::Error
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::code::EvaluationCode<F>>::Workspace = ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::code::EvaluationCode<F>>::code(&self) -> &Self::Code
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::code::EvaluationCode<F>>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::code::EvaluationCode<F>>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::code::Encoder for ag_codes::encode::BasisEncoder<'_, ag_codes::rational::RationalCode<F>>
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::rational::RationalCode<F>>::Code = ag_codes::rational::RationalCode<F>
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::rational::RationalCode<F>>::Error = ag_codes::error::Error
+pub type ag_codes::encode::BasisEncoder<'_, ag_codes::rational::RationalCode<F>>::Workspace = ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::rational::RationalCode<F>>::code(&self) -> &Self::Code
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::rational::RationalCode<F>>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::encode::BasisEncoder<'_, ag_codes::rational::RationalCode<F>>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<'a, C> core::marker::Freeze for ag_codes::encode::BasisEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Freeze, BasisEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Freeze
+impl<'a, C> core::marker::Send for ag_codes::encode::BasisEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Send, BasisEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Send
+impl<'a, C> core::marker::Sync for ag_codes::encode::BasisEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Sync, BasisEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Sync
+impl<'a, C> core::marker::Unpin for ag_codes::encode::BasisEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Unpin, BasisEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Unpin
+impl<'a, C> core::marker::UnsafeUnpin for ag_codes::encode::BasisEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::UnsafeUnpin, BasisEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::UnsafeUnpin
+impl<'a, C> core::panic::unwind_safe::RefUnwindSafe for ag_codes::encode::BasisEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::panic::unwind_safe::RefUnwindSafe, BasisEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::panic::unwind_safe::RefUnwindSafe
+impl<'a, C> core::panic::unwind_safe::UnwindSafe for ag_codes::encode::BasisEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::panic::unwind_safe::UnwindSafe, BasisEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::encode::EncodeWorkspace<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> ag_codes::encode::EncodeWorkspace<F>
+pub const fn ag_codes::encode::EncodeWorkspace<F>::dimension(&self) -> usize
+pub const fn ag_codes::encode::EncodeWorkspace<F>::length(&self) -> usize
+impl<F: core::fmt::Debug + fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::EncodeWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::encode::EncodeWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Freeze, core::option::Option<funcfield::space::eval::EvaluationWorkspace<F>>: core::marker::Freeze, core::marker::PhantomData<fn() -> F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::encode::EncodeWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Send, core::option::Option<funcfield::space::eval::EvaluationWorkspace<F>>: core::marker::Send, core::marker::PhantomData<fn() -> F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::encode::EncodeWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Sync, core::option::Option<funcfield::space::eval::EvaluationWorkspace<F>>: core::marker::Sync, core::marker::PhantomData<fn() -> F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::encode::EncodeWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Unpin, core::option::Option<funcfield::space::eval::EvaluationWorkspace<F>>: core::marker::Unpin, core::marker::PhantomData<fn() -> F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::encode::EncodeWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::UnsafeUnpin, core::option::Option<funcfield::space::eval::EvaluationWorkspace<F>>: core::marker::UnsafeUnpin, core::marker::PhantomData<fn() -> F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::encode::EncodeWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::panic::unwind_safe::RefUnwindSafe, core::option::Option<funcfield::space::eval::EvaluationWorkspace<F>>: core::panic::unwind_safe::RefUnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::encode::EncodeWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::panic::unwind_safe::UnwindSafe, core::option::Option<funcfield::space::eval::EvaluationWorkspace<F>>: core::panic::unwind_safe::UnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::encode::SystematicEncoder<'a, C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+impl<'a, F: fgf::field::FieldBuffer> ag_codes::encode::SystematicEncoder<'a, ag_codes::rational::RationalCode<F>>
+pub fn ag_codes::encode::SystematicEncoder<'a, ag_codes::rational::RationalCode<F>>::verify_and_extract_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut ag_codes::encode::EncodeWorkspace<F>) -> core::result::Result<(), ag_codes::error::Error>
+impl<C: linear_code::code::Code> ag_codes::encode::SystematicEncoder<'_, C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub fn ag_codes::encode::SystematicEncoder<'_, C>::extract_into(&self, &[fgf::field::Elem<<C as linear_code::code::Code>::Field>], &mut [fgf::field::Elem<<C as linear_code::code::Code>::Field>])
+pub fn ag_codes::encode::SystematicEncoder<'_, C>::information_set(&self) -> &[usize]
+impl<C> core::fmt::Debug for ag_codes::encode::SystematicEncoder<'_, C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer, C: linear_code::code::Dimension + linear_code::code::Code
+pub fn ag_codes::encode::SystematicEncoder<'_, C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F: fgf::field::FieldBuffer> linear_code::code::Encoder for ag_codes::encode::SystematicEncoder<'_, ag_codes::code::DifferentialCode<F>>
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::code::DifferentialCode<F>>::Code = ag_codes::code::DifferentialCode<F>
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::code::DifferentialCode<F>>::Error = ag_codes::error::Error
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::code::DifferentialCode<F>>::Workspace = ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::code::DifferentialCode<F>>::code(&self) -> &Self::Code
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::code::DifferentialCode<F>>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::code::DifferentialCode<F>>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::code::Encoder for ag_codes::encode::SystematicEncoder<'_, ag_codes::code::EvaluationCode<F>>
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::code::EvaluationCode<F>>::Code = ag_codes::code::EvaluationCode<F>
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::code::EvaluationCode<F>>::Error = ag_codes::error::Error
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::code::EvaluationCode<F>>::Workspace = ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::code::EvaluationCode<F>>::code(&self) -> &Self::Code
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::code::EvaluationCode<F>>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::code::EvaluationCode<F>>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::code::Encoder for ag_codes::encode::SystematicEncoder<'_, ag_codes::rational::RationalCode<F>>
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::rational::RationalCode<F>>::Code = ag_codes::rational::RationalCode<F>
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::rational::RationalCode<F>>::Error = ag_codes::error::Error
+pub type ag_codes::encode::SystematicEncoder<'_, ag_codes::rational::RationalCode<F>>::Workspace = ag_codes::encode::EncodeWorkspace<F>
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::rational::RationalCode<F>>::code(&self) -> &Self::Code
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::rational::RationalCode<F>>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
+pub fn ag_codes::encode::SystematicEncoder<'_, ag_codes::rational::RationalCode<F>>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<'a, C> core::marker::Freeze for ag_codes::encode::SystematicEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Freeze, SystematicEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Freeze
+impl<'a, C> core::marker::Send for ag_codes::encode::SystematicEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Send, SystematicEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Send
+impl<'a, C> core::marker::Sync for ag_codes::encode::SystematicEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Sync, SystematicEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Sync
+impl<'a, C> core::marker::Unpin for ag_codes::encode::SystematicEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Unpin, SystematicEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Unpin
+impl<'a, C> core::marker::UnsafeUnpin for ag_codes::encode::SystematicEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::UnsafeUnpin, SystematicEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::marker::UnsafeUnpin
+impl<'a, C> core::panic::unwind_safe::RefUnwindSafe for ag_codes::encode::SystematicEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::panic::unwind_safe::RefUnwindSafe, SystematicEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::panic::unwind_safe::RefUnwindSafe
+impl<'a, C> core::panic::unwind_safe::UnwindSafe for ag_codes::encode::SystematicEncoder<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::panic::unwind_safe::UnwindSafe, SystematicEncoderInner<'a, <C as linear_code::code::Code>::Field>: core::panic::unwind_safe::UnwindSafe
+pub mod ag_codes::error
+#[non_exhaustive] pub enum ag_codes::error::Error
+pub ag_codes::error::Error::DecodingFailed
+pub ag_codes::error::Error::DifferentialUnavailable
+pub ag_codes::error::Error::DifferentialUnavailable::reason: &'static str
+pub ag_codes::error::Error::DuplicatePlace
+pub ag_codes::error::Error::DuplicatePlace::first: usize
+pub ag_codes::error::Error::DuplicatePlace::second: usize
+pub ag_codes::error::Error::EmptySupport
+pub ag_codes::error::Error::GeometryOverflow
+pub ag_codes::error::Error::GeometryOverflow::resource: &'static str
+pub ag_codes::error::Error::InsufficientRank
+pub ag_codes::error::Error::InsufficientRank::rank: usize
+pub ag_codes::error::Error::InsufficientRank::required: usize
+pub ag_codes::error::Error::InvalidReliability
+pub ag_codes::error::Error::InvalidReliability::coordinate: usize
+pub ag_codes::error::Error::MissingDistinguishedPole
+pub ag_codes::error::Error::NoDecodingRadius
+pub ag_codes::error::Error::NoFeasibleParameters
+pub ag_codes::error::Error::NonInjectiveEvaluation
+pub ag_codes::error::Error::NonInjectiveEvaluation::rank: usize
+pub ag_codes::error::Error::NonInjectiveEvaluation::space_dimension: usize
+pub ag_codes::error::Error::NotCodeword
+pub ag_codes::error::Error::NotInformationSet
+pub ag_codes::error::Error::NotOnePoint
+pub ag_codes::error::Error::NotOnePointDualEquivalent
+pub ag_codes::error::Error::PoleInSupport
+pub ag_codes::error::Error::PoleInSupport::index: usize
+pub ag_codes::error::Error::ReserveFailed
+pub ag_codes::error::Error::ReserveFailed::bytes: usize
+pub ag_codes::error::Error::ResourceLimit
+pub ag_codes::error::Error::ResourceLimit::limit: usize
+pub ag_codes::error::Error::ResourceLimit::required: usize
+pub ag_codes::error::Error::ResourceLimit::resource: &'static str
+pub ag_codes::error::Error::RootOrder
+pub ag_codes::error::Error::SupportOverlap
+pub ag_codes::error::Error::SupportOverlap::index: usize
+pub ag_codes::error::Error::TooManyErasures
+pub ag_codes::error::Error::TooManyErasures::erasures: usize
+pub ag_codes::error::Error::TooManyErasures::max: usize
+pub ag_codes::error::Error::UnsupportedGeometry
+pub ag_codes::error::Error::UnsupportedGeometry::reason: &'static str
+pub ag_codes::error::Error::UpstreamFailure
+pub ag_codes::error::Error::UpstreamFailure::reason: &'static str
+pub ag_codes::error::Error::ZeroMultiplier
+pub ag_codes::error::Error::ZeroMultiplier::index: usize
+impl core::clone::Clone for ag_codes::error::Error
+pub fn ag_codes::error::Error::clone(&self) -> Self
+impl core::cmp::Eq for ag_codes::error::Error
+pub fn ag_codes::error::Error::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::error::Error
+pub fn ag_codes::error::Error::eq(&self, &Self) -> bool
+impl core::error::Error for ag_codes::error::Error
+impl core::fmt::Debug for ag_codes::error::Error
+pub fn ag_codes::error::Error::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ag_codes::error::Error
+pub fn ag_codes::error::Error::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ag_codes::error::Error
+impl core::marker::Freeze for ag_codes::error::Error
+impl core::marker::Send for ag_codes::error::Error
+impl core::marker::Sync for ag_codes::error::Error
+impl core::marker::Unpin for ag_codes::error::Error
+impl core::marker::UnsafeUnpin for ag_codes::error::Error
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::error::Error
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::error::Error
+pub mod ag_codes::list
+#[non_exhaustive] pub enum ag_codes::list::CandidateMetrics
+pub ag_codes::list::CandidateMetrics::Hard
+pub ag_codes::list::CandidateMetrics::Hard::distance: usize
+pub ag_codes::list::CandidateMetrics::Soft
+pub ag_codes::list::CandidateMetrics::Soft::certified: bool
+pub ag_codes::list::CandidateMetrics::Soft::distance: usize
+pub ag_codes::list::CandidateMetrics::Soft::likelihood: ag_codes::list::ExactScore
+pub ag_codes::list::CandidateMetrics::Soft::multiplicity_score: usize
+impl core::clone::Clone for ag_codes::list::CandidateMetrics
+pub fn ag_codes::list::CandidateMetrics::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::CandidateMetrics
+impl core::cmp::Eq for ag_codes::list::CandidateMetrics
+pub fn ag_codes::list::CandidateMetrics::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::list::CandidateMetrics
+pub fn ag_codes::list::CandidateMetrics::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::list::CandidateMetrics
+pub fn ag_codes::list::CandidateMetrics::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::CandidateMetrics
+impl core::marker::StructuralPartialEq for ag_codes::list::CandidateMetrics
+impl core::marker::Freeze for ag_codes::list::CandidateMetrics
+impl core::marker::Send for ag_codes::list::CandidateMetrics
+impl core::marker::Sync for ag_codes::list::CandidateMetrics
+impl core::marker::Unpin for ag_codes::list::CandidateMetrics
+impl core::marker::UnsafeUnpin for ag_codes::list::CandidateMetrics
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::CandidateMetrics
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::CandidateMetrics
+#[non_exhaustive] pub enum ag_codes::list::CandidateOrder
+pub ag_codes::list::CandidateOrder::BestFirst
+pub ag_codes::list::CandidateOrder::Canonical
+impl core::clone::Clone for ag_codes::list::CandidateOrder
+pub fn ag_codes::list::CandidateOrder::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::CandidateOrder
+impl core::cmp::Eq for ag_codes::list::CandidateOrder
+impl core::cmp::PartialEq for ag_codes::list::CandidateOrder
+pub fn ag_codes::list::CandidateOrder::eq(&self, &Self) -> bool
+impl core::default::Default for ag_codes::list::CandidateOrder
+pub fn ag_codes::list::CandidateOrder::default() -> Self
+impl core::fmt::Debug for ag_codes::list::CandidateOrder
+pub fn ag_codes::list::CandidateOrder::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::CandidateOrder
+impl core::marker::StructuralPartialEq for ag_codes::list::CandidateOrder
+impl core::marker::Freeze for ag_codes::list::CandidateOrder
+impl core::marker::Send for ag_codes::list::CandidateOrder
+impl core::marker::Sync for ag_codes::list::CandidateOrder
+impl core::marker::Unpin for ag_codes::list::CandidateOrder
+impl core::marker::UnsafeUnpin for ag_codes::list::CandidateOrder
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::CandidateOrder
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::CandidateOrder
+#[non_exhaustive] pub enum ag_codes::list::KvAssignment
+pub ag_codes::list::KvAssignment::Greedy
+pub ag_codes::list::KvAssignment::Proportional
+pub ag_codes::list::KvAssignment::ProportionalFill
+impl core::clone::Clone for ag_codes::list::KvAssignment
+pub fn ag_codes::list::KvAssignment::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::KvAssignment
+impl core::cmp::Eq for ag_codes::list::KvAssignment
+impl core::cmp::PartialEq for ag_codes::list::KvAssignment
+pub fn ag_codes::list::KvAssignment::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::list::KvAssignment
+pub fn ag_codes::list::KvAssignment::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::KvAssignment
+impl core::marker::StructuralPartialEq for ag_codes::list::KvAssignment
+impl core::marker::Freeze for ag_codes::list::KvAssignment
+impl core::marker::Send for ag_codes::list::KvAssignment
+impl core::marker::Sync for ag_codes::list::KvAssignment
+impl core::marker::Unpin for ag_codes::list::KvAssignment
+impl core::marker::UnsafeUnpin for ag_codes::list::KvAssignment
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::KvAssignment
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::KvAssignment
+#[non_exhaustive] pub enum ag_codes::list::KvBudget
+pub ag_codes::list::KvBudget::Cost(usize)
+pub ag_codes::list::KvBudget::Sum(usize)
+impl core::clone::Clone for ag_codes::list::KvBudget
+pub fn ag_codes::list::KvBudget::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::KvBudget
+impl core::cmp::Eq for ag_codes::list::KvBudget
+pub fn ag_codes::list::KvBudget::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::list::KvBudget
+pub fn ag_codes::list::KvBudget::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::list::KvBudget
+pub fn ag_codes::list::KvBudget::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::KvBudget
+impl core::marker::StructuralPartialEq for ag_codes::list::KvBudget
+impl core::marker::Freeze for ag_codes::list::KvBudget
+impl core::marker::Send for ag_codes::list::KvBudget
+impl core::marker::Sync for ag_codes::list::KvBudget
+impl core::marker::Unpin for ag_codes::list::KvBudget
+impl core::marker::UnsafeUnpin for ag_codes::list::KvBudget
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::KvBudget
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::KvBudget
+#[non_exhaustive] pub enum ag_codes::list::Selection
+pub ag_codes::list::Selection::AllRoots
+pub ag_codes::list::Selection::WithinRadius
+impl core::clone::Clone for ag_codes::list::Selection
+pub fn ag_codes::list::Selection::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::Selection
+impl core::cmp::Eq for ag_codes::list::Selection
+impl core::cmp::PartialEq for ag_codes::list::Selection
+pub fn ag_codes::list::Selection::eq(&self, &Self) -> bool
+impl core::default::Default for ag_codes::list::Selection
+pub fn ag_codes::list::Selection::default() -> Self
+impl core::fmt::Debug for ag_codes::list::Selection
+pub fn ag_codes::list::Selection::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::Selection
+impl core::marker::StructuralPartialEq for ag_codes::list::Selection
+impl core::marker::Freeze for ag_codes::list::Selection
+impl core::marker::Send for ag_codes::list::Selection
+impl core::marker::Sync for ag_codes::list::Selection
+impl core::marker::Unpin for ag_codes::list::Selection
+impl core::marker::UnsafeUnpin for ag_codes::list::Selection
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::Selection
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::Selection
+#[non_exhaustive] pub enum ag_codes::list::UniformRowPolicy
+pub ag_codes::list::UniformRowPolicy::Assign
+pub ag_codes::list::UniformRowPolicy::Erase
+impl core::clone::Clone for ag_codes::list::UniformRowPolicy
+pub fn ag_codes::list::UniformRowPolicy::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::UniformRowPolicy
+impl core::cmp::Eq for ag_codes::list::UniformRowPolicy
+impl core::cmp::PartialEq for ag_codes::list::UniformRowPolicy
+pub fn ag_codes::list::UniformRowPolicy::eq(&self, &Self) -> bool
+impl core::default::Default for ag_codes::list::UniformRowPolicy
+pub fn ag_codes::list::UniformRowPolicy::default() -> Self
+impl core::fmt::Debug for ag_codes::list::UniformRowPolicy
+pub fn ag_codes::list::UniformRowPolicy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::UniformRowPolicy
+impl core::marker::StructuralPartialEq for ag_codes::list::UniformRowPolicy
+impl core::marker::Freeze for ag_codes::list::UniformRowPolicy
+impl core::marker::Send for ag_codes::list::UniformRowPolicy
+impl core::marker::Sync for ag_codes::list::UniformRowPolicy
+impl core::marker::Unpin for ag_codes::list::UniformRowPolicy
+impl core::marker::UnsafeUnpin for ag_codes::list::UniformRowPolicy
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::UniformRowPolicy
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::UniformRowPolicy
+pub struct ag_codes::list::Candidate<'a, F: fgf::field::FieldBuffer>
+impl<'a, F: fgf::field::FieldBuffer> ag_codes::list::Candidate<'a, F>
+pub const fn ag_codes::list::Candidate<'a, F>::codeword(&self) -> &'a [fgf::field::Elem<F>]
+pub const fn ag_codes::list::Candidate<'a, F>::coordinates(&self) -> &'a [fgf::field::Elem<F>]
+pub const fn ag_codes::list::Candidate<'a, F>::metrics(&self) -> ag_codes::list::CandidateMetrics
+impl<'a, F: core::clone::Clone + fgf::field::FieldBuffer> core::clone::Clone for ag_codes::list::Candidate<'a, F>
+pub fn ag_codes::list::Candidate<'a, F>::clone(&self) -> Self
+impl<'a, F: core::fmt::Debug + fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::list::Candidate<'a, F>
+pub fn ag_codes::list::Candidate<'a, F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'a, F: core::marker::Copy + fgf::field::FieldBuffer> core::marker::Copy for ag_codes::list::Candidate<'a, F>
+impl<'a, F> core::marker::Freeze for ag_codes::list::Candidate<'a, F> where &'a [fgf::field::Elem<F>]: core::marker::Freeze + core::marker::Freeze
+impl<'a, F> core::marker::Send for ag_codes::list::Candidate<'a, F> where &'a [fgf::field::Elem<F>]: core::marker::Send + core::marker::Send
+impl<'a, F> core::marker::Sync for ag_codes::list::Candidate<'a, F> where &'a [fgf::field::Elem<F>]: core::marker::Sync + core::marker::Sync
+impl<'a, F> core::marker::Unpin for ag_codes::list::Candidate<'a, F> where &'a [fgf::field::Elem<F>]: core::marker::Unpin + core::marker::Unpin
+impl<'a, F> core::marker::UnsafeUnpin for ag_codes::list::Candidate<'a, F> where &'a [fgf::field::Elem<F>]: core::marker::UnsafeUnpin + core::marker::UnsafeUnpin
+impl<'a, F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::Candidate<'a, F> where &'a [fgf::field::Elem<F>]: core::panic::unwind_safe::RefUnwindSafe + core::panic::unwind_safe::RefUnwindSafe
+impl<'a, F> core::panic::unwind_safe::UnwindSafe for ag_codes::list::Candidate<'a, F> where &'a [fgf::field::Elem<F>]: core::panic::unwind_safe::UnwindSafe + core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::list::CandidateList<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> ag_codes::list::CandidateList<F>
+pub const fn ag_codes::list::CandidateList<F>::capacity(&self) -> usize
+pub fn ag_codes::list::CandidateList<F>::clear(&mut self)
+pub const fn ag_codes::list::CandidateList<F>::code_length(&self) -> usize
+pub const fn ag_codes::list::CandidateList<F>::dimension(&self) -> usize
+pub fn ag_codes::list::CandidateList<F>::get(&self, usize) -> core::option::Option<ag_codes::list::Candidate<'_, F>>
+pub const fn ag_codes::list::CandidateList<F>::is_empty(&self) -> bool
+pub fn ag_codes::list::CandidateList<F>::iter(&self) -> impl core::iter::traits::exact_size::ExactSizeIterator<Item = ag_codes::list::Candidate<'_, F>> + '_
+pub const fn ag_codes::list::CandidateList<F>::len(&self) -> usize
+pub fn ag_codes::list::CandidateList<F>::with_capacity(usize, usize, usize) -> core::result::Result<Self, ag_codes::error::Error>
+impl<F: core::clone::Clone + fgf::field::FieldBuffer> core::clone::Clone for ag_codes::list::CandidateList<F>
+pub fn ag_codes::list::CandidateList<F>::clone(&self) -> Self
+impl<F: core::fmt::Debug + fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::list::CandidateList<F>
+pub fn ag_codes::list::CandidateList<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::list::CandidateList<F> where alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Freeze + core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::list::CandidateList<F> where alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Send + core::marker::Send
+impl<F> core::marker::Sync for ag_codes::list::CandidateList<F> where alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Sync + core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::list::CandidateList<F> where alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Unpin + core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::list::CandidateList<F> where alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::UnsafeUnpin + core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::CandidateList<F> where alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::RefUnwindSafe + core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::list::CandidateList<F> where alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::UnwindSafe + core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::list::ExactScore(_)
+impl ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::as_f64(&self) -> f64
+impl core::clone::Clone for ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::ExactScore
+impl core::cmp::Eq for ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::assert_fields_are_eq(&self)
+impl core::cmp::Ord for ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::default::Default for ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::default() -> Self
+impl core::fmt::Debug for ag_codes::list::ExactScore
+pub fn ag_codes::list::ExactScore::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::ExactScore
+impl core::marker::StructuralPartialEq for ag_codes::list::ExactScore
+impl core::marker::Freeze for ag_codes::list::ExactScore
+impl core::marker::Send for ag_codes::list::ExactScore
+impl core::marker::Sync for ag_codes::list::ExactScore
+impl core::marker::Unpin for ag_codes::list::ExactScore
+impl core::marker::UnsafeUnpin for ag_codes::list::ExactScore
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::ExactScore
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::ExactScore
+pub struct ag_codes::list::GsDecoder<C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+impl<C: linear_code::code::Code> ag_codes::list::GsDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub const fn ag_codes::list::GsDecoder<C>::code(&self) -> &C
+pub const fn ag_codes::list::GsDecoder<C>::order(&self) -> ag_codes::list::CandidateOrder
+pub const fn ag_codes::list::GsDecoder<C>::selection(&self) -> ag_codes::list::Selection
+impl<F: fgf::field::FieldBuffer> ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::candidate_list(&self) -> core::result::Result<ag_codes::list::CandidateList<F>, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::decode_batch_into(&self, &[&[fgf::field::Elem<F>]], &mut ag_codes::list::GsWorkspace<F>, &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::decode_batch_par_into(&self, &[&[fgf::field::Elem<F>]], &mut [ag_codes::list::GsWorkspace<F>], &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>> where F: core::marker::Send + core::marker::Sync
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::decode_erasures_into(&self, &[fgf::field::Elem<F>], &[usize], &mut ag_codes::list::GsWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::decode_into(&self, &[fgf::field::Elem<F>], &mut ag_codes::list::GsWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::for_differential(ag_codes::code::DifferentialCode<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::for_differential_binary(ag_codes::code::DifferentialCode<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::for_differential_with_witness(ag_codes::code::DifferentialCode<F>, funcfield::differential::SimplePoleDifferential<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::for_differential_with_witness_binary(ag_codes::code::DifferentialCode<F>, funcfield::differential::SimplePoleDifferential<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::radius(&self) -> usize
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::with_order(self, ag_codes::list::CandidateOrder) -> Self
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::with_selection(self, ag_codes::list::Selection) -> Self
+pub fn ag_codes::list::GsDecoder<ag_codes::code::DifferentialCode<F>>::workspace(&self) -> core::result::Result<ag_codes::list::GsWorkspace<F>, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::candidate_list(&self) -> core::result::Result<ag_codes::list::CandidateList<F>, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::decode_batch_into(&self, &[&[fgf::field::Elem<F>]], &mut ag_codes::list::GsWorkspace<F>, &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::decode_batch_par_into(&self, &[&[fgf::field::Elem<F>]], &mut [ag_codes::list::GsWorkspace<F>], &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>> where F: core::marker::Send + core::marker::Sync
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::decode_erasures_into(&self, &[fgf::field::Elem<F>], &[usize], &mut ag_codes::list::GsWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::decode_into(&self, &[fgf::field::Elem<F>], &mut ag_codes::list::GsWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation(ag_codes::code::EvaluationCode<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation_binary(ag_codes::code::EvaluationCode<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation_with_divisor(ag_codes::code::EvaluationCode<F>, funcfield::divisor::Divisor<F>, ag_codes::list::HardParams, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation_with_divisor_binary(ag_codes::code::EvaluationCode<F>, funcfield::divisor::Divisor<F>, ag_codes::list::HardParams, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::radius(&self) -> usize
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::with_order(self, ag_codes::list::CandidateOrder) -> Self
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::with_selection(self, ag_codes::list::Selection) -> Self
+pub fn ag_codes::list::GsDecoder<ag_codes::code::EvaluationCode<F>>::workspace(&self) -> core::result::Result<ag_codes::list::GsWorkspace<F>, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::candidate_list(&self) -> core::result::Result<ag_codes::list::CandidateList<F>, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::decode_batch_into(&self, &[&[fgf::field::Elem<F>]], &mut ag_codes::list::GsWorkspace<F>, &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>>
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::decode_batch_par_into(&self, &[&[fgf::field::Elem<F>]], &mut [ag_codes::list::GsWorkspace<F>], &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>> where F: core::marker::Send + core::marker::Sync
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::decode_erasures_into(&self, &[fgf::field::Elem<F>], &[usize], &mut ag_codes::list::GsWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::decode_into(&self, &[fgf::field::Elem<F>], &mut ag_codes::list::GsWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::for_rational(ag_codes::rational::RationalCode<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::for_rational_binary(ag_codes::rational::RationalCode<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub const fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::radius(&self) -> usize
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::with_order(self, ag_codes::list::CandidateOrder) -> Self
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::with_selection(self, ag_codes::list::Selection) -> Self
+pub fn ag_codes::list::GsDecoder<ag_codes::rational::RationalCode<F>>::workspace(&self) -> core::result::Result<ag_codes::list::GsWorkspace<F>, ag_codes::error::Error>
+impl<C> core::fmt::Debug for ag_codes::list::GsDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer, C: linear_code::code::Dimension + linear_code::code::Code
+pub fn ag_codes::list::GsDecoder<C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<C> core::marker::Freeze for ag_codes::list::GsDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Freeze, GsDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Freeze
+impl<C> core::marker::Send for ag_codes::list::GsDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Send, GsDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Send
+impl<C> core::marker::Sync for ag_codes::list::GsDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Sync, GsDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Sync
+impl<C> core::marker::Unpin for ag_codes::list::GsDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Unpin, GsDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Unpin
+impl<C> core::marker::UnsafeUnpin for ag_codes::list::GsDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::UnsafeUnpin, GsDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::UnsafeUnpin
+impl<C> !core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::GsDecoder<C>
+impl<C> !core::panic::unwind_safe::UnwindSafe for ag_codes::list::GsDecoder<C>
+pub struct ag_codes::list::GsWorkspace<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::list::GsWorkspace<F>
+pub fn ag_codes::list::GsWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::list::GsWorkspace<F> where core::option::Option<RationalGsWorkspaceInner<F>>: core::marker::Freeze, core::option::Option<CurveGsWorkspaceInner<F>>: core::marker::Freeze, ag_codes::list::CandidateList<F>: core::marker::Freeze, core::marker::PhantomData<fn() -> F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::list::GsWorkspace<F> where core::option::Option<RationalGsWorkspaceInner<F>>: core::marker::Send, core::option::Option<CurveGsWorkspaceInner<F>>: core::marker::Send, ag_codes::list::CandidateList<F>: core::marker::Send, core::marker::PhantomData<fn() -> F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::list::GsWorkspace<F> where core::option::Option<RationalGsWorkspaceInner<F>>: core::marker::Sync, core::option::Option<CurveGsWorkspaceInner<F>>: core::marker::Sync, ag_codes::list::CandidateList<F>: core::marker::Sync, core::marker::PhantomData<fn() -> F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::list::GsWorkspace<F> where core::option::Option<RationalGsWorkspaceInner<F>>: core::marker::Unpin, core::option::Option<CurveGsWorkspaceInner<F>>: core::marker::Unpin, ag_codes::list::CandidateList<F>: core::marker::Unpin, core::marker::PhantomData<fn() -> F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::list::GsWorkspace<F> where core::option::Option<RationalGsWorkspaceInner<F>>: core::marker::UnsafeUnpin, core::option::Option<CurveGsWorkspaceInner<F>>: core::marker::UnsafeUnpin, ag_codes::list::CandidateList<F>: core::marker::UnsafeUnpin, core::marker::PhantomData<fn() -> F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::GsWorkspace<F> where core::option::Option<RationalGsWorkspaceInner<F>>: core::panic::unwind_safe::RefUnwindSafe, core::option::Option<CurveGsWorkspaceInner<F>>: core::panic::unwind_safe::RefUnwindSafe, ag_codes::list::CandidateList<F>: core::panic::unwind_safe::RefUnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::list::GsWorkspace<F> where core::option::Option<RationalGsWorkspaceInner<F>>: core::panic::unwind_safe::UnwindSafe, core::option::Option<CurveGsWorkspaceInner<F>>: core::panic::unwind_safe::UnwindSafe, ag_codes::list::CandidateList<F>: core::panic::unwind_safe::UnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::list::HardParams
+impl ag_codes::list::HardParams
+pub const fn ag_codes::list::HardParams::degree_bound(&self) -> usize
+pub const fn ag_codes::list::HardParams::multiplicity(&self) -> usize
+pub const fn ag_codes::list::HardParams::new(usize, usize, usize, usize) -> Self
+pub const fn ag_codes::list::HardParams::radius(&self) -> usize
+pub fn ag_codes::list::HardParams::search_evaluation<F: fgf::field::FieldBuffer>(&ag_codes::code::EvaluationCode<F>, usize, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub const fn ag_codes::list::HardParams::y_degree(&self) -> usize
+impl core::clone::Clone for ag_codes::list::HardParams
+pub fn ag_codes::list::HardParams::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::HardParams
+impl core::cmp::Eq for ag_codes::list::HardParams
+pub fn ag_codes::list::HardParams::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::list::HardParams
+pub fn ag_codes::list::HardParams::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::list::HardParams
+pub fn ag_codes::list::HardParams::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::HardParams
+impl core::marker::StructuralPartialEq for ag_codes::list::HardParams
+impl core::marker::Freeze for ag_codes::list::HardParams
+impl core::marker::Send for ag_codes::list::HardParams
+impl core::marker::Sync for ag_codes::list::HardParams
+impl core::marker::Unpin for ag_codes::list::HardParams
+impl core::marker::UnsafeUnpin for ag_codes::list::HardParams
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::HardParams
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::HardParams
+pub struct ag_codes::list::KvConfig
+impl ag_codes::list::KvConfig
+pub const fn ag_codes::list::KvConfig::assignment(&self) -> ag_codes::list::KvAssignment
+pub const fn ag_codes::list::KvConfig::budget(&self) -> ag_codes::list::KvBudget
+pub const fn ag_codes::list::KvConfig::new(ag_codes::list::KvBudget, ag_codes::list::KvAssignment) -> Self
+pub const fn ag_codes::list::KvConfig::retained_symbols(&self) -> core::option::Option<usize>
+pub const fn ag_codes::list::KvConfig::uniform_rows(&self) -> ag_codes::list::UniformRowPolicy
+pub const fn ag_codes::list::KvConfig::with_retained_symbols(self, usize) -> Self
+pub const fn ag_codes::list::KvConfig::with_uniform_rows(self, ag_codes::list::UniformRowPolicy) -> Self
+impl core::clone::Clone for ag_codes::list::KvConfig
+pub fn ag_codes::list::KvConfig::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::KvConfig
+impl core::cmp::Eq for ag_codes::list::KvConfig
+pub fn ag_codes::list::KvConfig::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::list::KvConfig
+pub fn ag_codes::list::KvConfig::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::list::KvConfig
+pub fn ag_codes::list::KvConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::KvConfig
+impl core::marker::StructuralPartialEq for ag_codes::list::KvConfig
+impl core::marker::Freeze for ag_codes::list::KvConfig
+impl core::marker::Send for ag_codes::list::KvConfig
+impl core::marker::Sync for ag_codes::list::KvConfig
+impl core::marker::Unpin for ag_codes::list::KvConfig
+impl core::marker::UnsafeUnpin for ag_codes::list::KvConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::KvConfig
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::KvConfig
+pub struct ag_codes::list::KvDecoder<C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+impl<C: linear_code::code::Code> ag_codes::list::KvDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub const fn ag_codes::list::KvDecoder<C>::code(&self) -> &C
+pub const fn ag_codes::list::KvDecoder<C>::config(&self) -> ag_codes::list::KvConfig
+pub const fn ag_codes::list::KvDecoder<C>::order(&self) -> ag_codes::list::CandidateOrder
+impl<F: fgf::field::FieldBuffer> ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::candidate_list(&self) -> core::result::Result<ag_codes::list::CandidateList<F>, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::decode_batch_into(&self, &[softmetric::qary::view::QaryView<'_, F>], &mut ag_codes::list::KvWorkspace<F>, &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::decode_batch_par_into(&self, &[softmetric::qary::view::QaryView<'_, F>], &mut [ag_codes::list::KvWorkspace<F>], &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>> where F: core::marker::Send + core::marker::Sync
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::decode_into(&self, softmetric::qary::view::QaryView<'_, F>, &mut ag_codes::list::KvWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::decode_sparse_into(&self, gs_engine::kv::sparse::SparseView<'_, F>, &mut ag_codes::list::KvWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::for_differential(ag_codes::code::DifferentialCode<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::for_differential_binary(ag_codes::code::DifferentialCode<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::for_differential_with_witness(ag_codes::code::DifferentialCode<F>, funcfield::differential::SimplePoleDifferential<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::for_differential_with_witness_binary(ag_codes::code::DifferentialCode<F>, funcfield::differential::SimplePoleDifferential<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub const fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::with_order(self, ag_codes::list::CandidateOrder) -> Self
+pub fn ag_codes::list::KvDecoder<ag_codes::code::DifferentialCode<F>>::workspace(&self) -> core::result::Result<ag_codes::list::KvWorkspace<F>, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::candidate_list(&self) -> core::result::Result<ag_codes::list::CandidateList<F>, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::decode_batch_into(&self, &[softmetric::qary::view::QaryView<'_, F>], &mut ag_codes::list::KvWorkspace<F>, &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::decode_batch_par_into(&self, &[softmetric::qary::view::QaryView<'_, F>], &mut [ag_codes::list::KvWorkspace<F>], &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>> where F: core::marker::Send + core::marker::Sync
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::decode_into(&self, softmetric::qary::view::QaryView<'_, F>, &mut ag_codes::list::KvWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::decode_sparse_into(&self, gs_engine::kv::sparse::SparseView<'_, F>, &mut ag_codes::list::KvWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation(ag_codes::code::EvaluationCode<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::for_evaluation_binary(ag_codes::code::EvaluationCode<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub const fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::with_order(self, ag_codes::list::CandidateOrder) -> Self
+pub fn ag_codes::list::KvDecoder<ag_codes::code::EvaluationCode<F>>::workspace(&self) -> core::result::Result<ag_codes::list::KvWorkspace<F>, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::candidate_list(&self) -> core::result::Result<ag_codes::list::CandidateList<F>, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::decode_batch_into(&self, &[softmetric::qary::view::QaryView<'_, F>], &mut ag_codes::list::KvWorkspace<F>, &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>>
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::decode_batch_par_into(&self, &[softmetric::qary::view::QaryView<'_, F>], &mut [ag_codes::list::KvWorkspace<F>], &mut [ag_codes::list::CandidateList<F>]) -> alloc::vec::Vec<core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>> where F: core::marker::Send + core::marker::Sync
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::decode_into(&self, softmetric::qary::view::QaryView<'_, F>, &mut ag_codes::list::KvWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::decode_sparse_into(&self, gs_engine::kv::sparse::SparseView<'_, F>, &mut ag_codes::list::KvWorkspace<F>, &mut ag_codes::list::CandidateList<F>) -> core::result::Result<ag_codes::list::ListReport, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::for_rational(ag_codes::rational::RationalCode<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::for_rational_binary(ag_codes::rational::RationalCode<F>, ag_codes::list::KvConfig, ag_codes::params::Limits) -> core::result::Result<Self, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
+pub const fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::with_order(self, ag_codes::list::CandidateOrder) -> Self
+pub fn ag_codes::list::KvDecoder<ag_codes::rational::RationalCode<F>>::workspace(&self) -> core::result::Result<ag_codes::list::KvWorkspace<F>, ag_codes::error::Error>
+impl<C> core::fmt::Debug for ag_codes::list::KvDecoder<C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer, C: linear_code::code::Dimension + linear_code::code::Code
+pub fn ag_codes::list::KvDecoder<C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<C> core::marker::Freeze for ag_codes::list::KvDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Freeze, KvDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Freeze
+impl<C> core::marker::Send for ag_codes::list::KvDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Send, KvDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Send
+impl<C> core::marker::Sync for ag_codes::list::KvDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Sync, KvDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Sync
+impl<C> core::marker::Unpin for ag_codes::list::KvDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::Unpin, KvDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::Unpin
+impl<C> core::marker::UnsafeUnpin for ag_codes::list::KvDecoder<C> where <C as linear_code::code::Code>::Field: core::marker::Sized, C: core::marker::UnsafeUnpin, KvDecoderInner<<C as linear_code::code::Code>::Field>: core::marker::UnsafeUnpin
+impl<C> !core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::KvDecoder<C>
+impl<C> !core::panic::unwind_safe::UnwindSafe for ag_codes::list::KvDecoder<C>
+pub struct ag_codes::list::KvWorkspace<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::list::KvWorkspace<F>
+pub fn ag_codes::list::KvWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::list::KvWorkspace<F> where core::option::Option<RationalKvWorkspaceInner<F>>: core::marker::Freeze, core::option::Option<CurveKvWorkspaceInner<F>>: core::marker::Freeze, ag_codes::list::CandidateList<F>: core::marker::Freeze, core::marker::PhantomData<fn() -> F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::list::KvWorkspace<F> where core::option::Option<RationalKvWorkspaceInner<F>>: core::marker::Send, core::option::Option<CurveKvWorkspaceInner<F>>: core::marker::Send, ag_codes::list::CandidateList<F>: core::marker::Send, core::marker::PhantomData<fn() -> F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::list::KvWorkspace<F> where core::option::Option<RationalKvWorkspaceInner<F>>: core::marker::Sync, core::option::Option<CurveKvWorkspaceInner<F>>: core::marker::Sync, ag_codes::list::CandidateList<F>: core::marker::Sync, core::marker::PhantomData<fn() -> F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::list::KvWorkspace<F> where core::option::Option<RationalKvWorkspaceInner<F>>: core::marker::Unpin, core::option::Option<CurveKvWorkspaceInner<F>>: core::marker::Unpin, ag_codes::list::CandidateList<F>: core::marker::Unpin, core::marker::PhantomData<fn() -> F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::list::KvWorkspace<F> where core::option::Option<RationalKvWorkspaceInner<F>>: core::marker::UnsafeUnpin, core::option::Option<CurveKvWorkspaceInner<F>>: core::marker::UnsafeUnpin, ag_codes::list::CandidateList<F>: core::marker::UnsafeUnpin, core::marker::PhantomData<fn() -> F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::KvWorkspace<F> where core::option::Option<RationalKvWorkspaceInner<F>>: core::panic::unwind_safe::RefUnwindSafe, core::option::Option<CurveKvWorkspaceInner<F>>: core::panic::unwind_safe::RefUnwindSafe, ag_codes::list::CandidateList<F>: core::panic::unwind_safe::RefUnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::list::KvWorkspace<F> where core::option::Option<RationalKvWorkspaceInner<F>>: core::panic::unwind_safe::UnwindSafe, core::option::Option<CurveKvWorkspaceInner<F>>: core::panic::unwind_safe::UnwindSafe, ag_codes::list::CandidateList<F>: core::panic::unwind_safe::UnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::list::ListReport
+impl ag_codes::list::ListReport
+pub const fn ag_codes::list::ListReport::active(&self) -> usize
+pub const fn ag_codes::list::ListReport::active_radius(&self) -> core::option::Option<usize>
+pub const fn ag_codes::list::ListReport::candidates(&self) -> usize
+pub const fn ag_codes::list::ListReport::certified_candidates(&self) -> usize
+pub const fn ag_codes::list::ListReport::erasures(&self) -> usize
+pub const fn ag_codes::list::ListReport::multiplicity(&self) -> usize
+pub const fn ag_codes::list::ListReport::requested_radius(&self) -> core::option::Option<usize>
+pub const fn ag_codes::list::ListReport::weighted_degree(&self) -> usize
+pub const fn ag_codes::list::ListReport::y_degree(&self) -> usize
+impl core::clone::Clone for ag_codes::list::ListReport
+pub fn ag_codes::list::ListReport::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::list::ListReport
+impl core::cmp::Eq for ag_codes::list::ListReport
+pub fn ag_codes::list::ListReport::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::list::ListReport
+pub fn ag_codes::list::ListReport::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::list::ListReport
+pub fn ag_codes::list::ListReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ag_codes::list::ListReport
+impl core::marker::StructuralPartialEq for ag_codes::list::ListReport
+impl core::marker::Freeze for ag_codes::list::ListReport
+impl core::marker::Send for ag_codes::list::ListReport
+impl core::marker::Sync for ag_codes::list::ListReport
+impl core::marker::Unpin for ag_codes::list::ListReport
+impl core::marker::UnsafeUnpin for ag_codes::list::ListReport
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::list::ListReport
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::list::ListReport
+pub mod ag_codes::params
+pub struct ag_codes::params::Limits
+impl ag_codes::params::Limits
+pub const fn ag_codes::params::Limits::max_code_length(&self) -> usize
+pub const fn ag_codes::params::Limits::max_constraints(&self) -> usize
+pub const fn ag_codes::params::Limits::max_dimension(&self) -> usize
+pub const fn ag_codes::params::Limits::max_divisor_degree(&self) -> usize
+pub const fn ag_codes::params::Limits::max_extension_degree(&self) -> usize
+pub const fn ag_codes::params::Limits::max_genus(&self) -> usize
+pub const fn ag_codes::params::Limits::max_horizon(&self) -> usize
+pub const fn ag_codes::params::Limits::max_list_size(&self) -> usize
+pub const fn ag_codes::params::Limits::max_multiplicity(&self) -> usize
+pub const fn ag_codes::params::Limits::max_workspace_bytes(&self) -> usize
+pub const fn ag_codes::params::Limits::new() -> Self
+pub const fn ag_codes::params::Limits::with_max_code_length(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_constraints(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_dimension(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_divisor_degree(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_extension_degree(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_genus(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_horizon(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_list_size(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_multiplicity(self, usize) -> Self
+pub const fn ag_codes::params::Limits::with_max_workspace_bytes(self, usize) -> Self
+impl core::clone::Clone for ag_codes::params::Limits
+pub fn ag_codes::params::Limits::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::params::Limits
+impl core::cmp::Eq for ag_codes::params::Limits
+pub fn ag_codes::params::Limits::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::params::Limits
+pub fn ag_codes::params::Limits::eq(&self, &Self) -> bool
+impl core::default::Default for ag_codes::params::Limits
+pub fn ag_codes::params::Limits::default() -> Self
+impl core::fmt::Debug for ag_codes::params::Limits
+pub fn ag_codes::params::Limits::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ag_codes::params::Limits
+pub fn ag_codes::params::Limits::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ag_codes::params::Limits
+impl core::marker::StructuralPartialEq for ag_codes::params::Limits
+impl core::marker::Freeze for ag_codes::params::Limits
+impl core::marker::Send for ag_codes::params::Limits
+impl core::marker::Sync for ag_codes::params::Limits
+impl core::marker::Unpin for ag_codes::params::Limits
+impl core::marker::UnsafeUnpin for ag_codes::params::Limits
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::params::Limits
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::params::Limits
+pub const ag_codes::params::DEFAULT_MAX_CODE_LENGTH: usize
+pub const ag_codes::params::DEFAULT_MAX_CONSTRAINTS: usize
+pub const ag_codes::params::DEFAULT_MAX_DIMENSION: usize
+pub const ag_codes::params::DEFAULT_MAX_DIVISOR_DEGREE: usize
+pub const ag_codes::params::DEFAULT_MAX_EXTENSION_DEGREE: usize
+pub const ag_codes::params::DEFAULT_MAX_GENUS: usize
+pub const ag_codes::params::DEFAULT_MAX_HORIZON: usize
+pub const ag_codes::params::DEFAULT_MAX_LIST_SIZE: usize
+pub const ag_codes::params::DEFAULT_MAX_MULTIPLICITY: usize
+pub const ag_codes::params::DEFAULT_MAX_WORKSPACE_BYTES: usize
+pub mod ag_codes::rational
+pub struct ag_codes::rational::RationalBridge<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> ag_codes::rational::RationalBridge<F>
+pub const fn ag_codes::rational::RationalBridge<F>::eval_to_rational_basis(&self) -> &gfm::dense::matrix::Matrix<F>
+pub const fn ag_codes::rational::RationalBridge<F>::evaluation_code(&self) -> &ag_codes::code::EvaluationCode<F>
+pub fn ag_codes::rational::RationalBridge<F>::map_eval_message_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>])
+pub fn ag_codes::rational::RationalBridge<F>::map_rational_message_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>])
+pub fn ag_codes::rational::RationalBridge<F>::multipliers(&self) -> &[fgf::field::Elem<F>]
+pub const fn ag_codes::rational::RationalBridge<F>::rational_code(&self) -> &ag_codes::rational::RationalCode<F>
+pub const fn ag_codes::rational::RationalBridge<F>::rational_to_eval_basis(&self) -> &gfm::dense::matrix::Matrix<F>
+impl<F: core::clone::Clone + fgf::field::FieldBuffer> core::clone::Clone for ag_codes::rational::RationalBridge<F>
+pub fn ag_codes::rational::RationalBridge<F>::clone(&self) -> Self
+impl<F: fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::rational::RationalBridge<F>
+pub fn ag_codes::rational::RationalBridge<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::rational::RationalBridge<F> where ag_codes::rational::RationalCode<F>: core::marker::Freeze, ag_codes::code::EvaluationCode<F>: core::marker::Freeze, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Freeze, gfm::dense::matrix::Matrix<F>: core::marker::Freeze + core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::rational::RationalBridge<F> where ag_codes::rational::RationalCode<F>: core::marker::Send, ag_codes::code::EvaluationCode<F>: core::marker::Send, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Send, gfm::dense::matrix::Matrix<F>: core::marker::Send + core::marker::Send
+impl<F> core::marker::Sync for ag_codes::rational::RationalBridge<F> where ag_codes::rational::RationalCode<F>: core::marker::Sync, ag_codes::code::EvaluationCode<F>: core::marker::Sync, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Sync, gfm::dense::matrix::Matrix<F>: core::marker::Sync + core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::rational::RationalBridge<F> where ag_codes::rational::RationalCode<F>: core::marker::Unpin, ag_codes::code::EvaluationCode<F>: core::marker::Unpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Unpin, gfm::dense::matrix::Matrix<F>: core::marker::Unpin + core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::rational::RationalBridge<F> where ag_codes::rational::RationalCode<F>: core::marker::UnsafeUnpin, ag_codes::code::EvaluationCode<F>: core::marker::UnsafeUnpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::UnsafeUnpin, gfm::dense::matrix::Matrix<F>: core::marker::UnsafeUnpin + core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::rational::RationalBridge<F> where ag_codes::rational::RationalCode<F>: core::panic::unwind_safe::RefUnwindSafe, ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::RefUnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::RefUnwindSafe, gfm::dense::matrix::Matrix<F>: core::panic::unwind_safe::RefUnwindSafe + core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::rational::RationalBridge<F> where ag_codes::rational::RationalCode<F>: core::panic::unwind_safe::UnwindSafe, ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::UnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::UnwindSafe, gfm::dense::matrix::Matrix<F>: core::panic::unwind_safe::UnwindSafe + core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::rational::RationalCode<F: fgf::field::Field>
+impl<F: fgf::field::Field> ag_codes::rational::RationalCode<F>
+pub const fn ag_codes::rational::RationalCode<F>::as_grs(&self) -> core::option::Option<&grs_codec::code::GrsCode<F>>
+pub fn ag_codes::rational::RationalCode<F>::cyclic(usize, usize, fgf::field::Elem<F>, u128) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::rational::RationalCode<F>::default_information_set(&self) -> alloc::vec::Vec<usize>
+pub fn ag_codes::rational::RationalCode<F>::designed_distance(&self) -> usize
+pub fn ag_codes::rational::RationalCode<F>::dual(&self) -> Self
+pub fn ag_codes::rational::RationalCode<F>::extended(usize, usize) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::rational::RationalCode<F>::from_grs(grs_codec::code::GrsCode<F>) -> Self
+pub fn ag_codes::rational::RationalCode<F>::indexed(usize, usize, bool) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::rational::RationalCode<F>::infinity(&self) -> core::option::Option<usize>
+pub fn ag_codes::rational::RationalCode<F>::multipliers(&self) -> &[fgf::field::Elem<F>]
+pub fn ag_codes::rational::RationalCode<F>::new(alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>, alloc::vec::Vec<fgf::field::Elem<F>>, usize) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::rational::RationalCode<F>::ordinary(alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>, usize) -> core::result::Result<Self, ag_codes::error::Error>
+pub fn ag_codes::rational::RationalCode<F>::permute(&self, &[usize]) -> (Self, linear_code::operations::CoordinateMap)
+pub fn ag_codes::rational::RationalCode<F>::points(&self) -> &[grs_codec::code::ProjectivePoint<F>]
+pub fn ag_codes::rational::RationalCode<F>::puncture(&self, &[usize]) -> (linear_code::code::Closure<Self>, linear_code::operations::CoordinateMap)
+pub fn ag_codes::rational::RationalCode<F>::shorten(&self, &[usize]) -> (linear_code::code::Closure<Self>, linear_code::operations::CoordinateMap)
+impl<F: fgf::field::FieldBuffer> ag_codes::rational::RationalCode<F>
+pub fn ag_codes::rational::RationalCode<F>::basis_encoder(&self) -> ag_codes::encode::BasisEncoder<'_, Self>
+pub fn ag_codes::rational::RationalCode<F>::recovery_plan(&self, &[usize], bool) -> core::result::Result<ag_codes::recover::RecoveryPlan<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::rational::RationalCode<F>::systematic(&self, &[usize]) -> core::result::Result<ag_codes::encode::SystematicEncoder<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::rational::RationalCode<F>::to_dense(&self) -> core::result::Result<linear_code::matrix::dense::DenseCode<F>, ag_codes::error::Error>
+impl<F: fgf::field::FieldBuffer> ag_codes::rational::RationalCode<F>
+pub fn ag_codes::rational::RationalCode<F>::to_evaluation_code(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::rational::RationalBridge<F>, ag_codes::error::Error>
+impl<F: core::clone::Clone + fgf::field::Field> core::clone::Clone for ag_codes::rational::RationalCode<F>
+pub fn ag_codes::rational::RationalCode<F>::clone(&self) -> Self
+impl<F: fgf::field::Field> core::fmt::Debug for ag_codes::rational::RationalCode<F>
+pub fn ag_codes::rational::RationalCode<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F: fgf::field::Field> linear_code::code::Code for ag_codes::rational::RationalCode<F>
+pub type ag_codes::rational::RationalCode<F>::Field = F
+pub fn ag_codes::rational::RationalCode<F>::length(&self) -> usize
+impl<F: fgf::field::Field> linear_code::code::Dimension for ag_codes::rational::RationalCode<F>
+pub fn ag_codes::rational::RationalCode<F>::dimension(&self) -> usize
+impl<F: fgf::field::FieldBuffer> linear_code::code::Membership for ag_codes::rational::RationalCode<F>
+pub type ag_codes::rational::RationalCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::rational::RationalCode<F>::Workspace = ag_codes::rational::RationalWorkspace<F>
+pub fn ag_codes::rational::RationalCode<F>::contains(&self, &[fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<bool, Self::Error>
+pub fn ag_codes::rational::RationalCode<F>::membership_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::decode::ErasureDecoder for ag_codes::rational::RationalCode<F>
+pub type ag_codes::rational::RationalCode<F>::Code = ag_codes::rational::RationalCode<F>
+pub type ag_codes::rational::RationalCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::rational::RationalCode<F>::Report = ag_codes::recover::RecoveryReport
+pub type ag_codes::rational::RationalCode<F>::Workspace = ag_codes::rational::RationalWorkspace<F>
+pub fn ag_codes::rational::RationalCode<F>::code(&self) -> &Self::Code
+pub fn ag_codes::rational::RationalCode<F>::erasure_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+pub fn ag_codes::rational::RationalCode<F>::recover_into(&self, &[fgf::field::Elem<F>], &[usize], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<Self::Report, Self::Error>
+impl<F: fgf::field::FieldBuffer> linear_code::decode::UniqueDecoder for ag_codes::rational::RationalCode<F>
+pub type ag_codes::rational::RationalCode<F>::Code = ag_codes::rational::RationalCode<F>
+pub type ag_codes::rational::RationalCode<F>::Error = ag_codes::error::Error
+pub type ag_codes::rational::RationalCode<F>::Report = ag_codes::decode::DecodeReport
+pub type ag_codes::rational::RationalCode<F>::Workspace = ag_codes::rational::RationalWorkspace<F>
+pub fn ag_codes::rational::RationalCode<F>::code(&self) -> &Self::Code
+pub fn ag_codes::rational::RationalCode<F>::decode_into(&self, &[fgf::field::Elem<F>], &[usize], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<Self::Report, Self::Error>
+pub fn ag_codes::rational::RationalCode<F>::decode_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
+impl<F> core::marker::Freeze for ag_codes::rational::RationalCode<F> where alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>: core::marker::Freeze, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Freeze, core::option::Option<grs_codec::code::GrsCode<F>>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::rational::RationalCode<F> where alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>: core::marker::Send, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Send, core::option::Option<grs_codec::code::GrsCode<F>>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::rational::RationalCode<F> where alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>: core::marker::Sync, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Sync, core::option::Option<grs_codec::code::GrsCode<F>>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::rational::RationalCode<F> where alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>: core::marker::Unpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Unpin, core::option::Option<grs_codec::code::GrsCode<F>>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::rational::RationalCode<F> where alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>: core::marker::UnsafeUnpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::UnsafeUnpin, core::option::Option<grs_codec::code::GrsCode<F>>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::rational::RationalCode<F> where alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>: core::panic::unwind_safe::RefUnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::RefUnwindSafe, core::option::Option<grs_codec::code::GrsCode<F>>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::rational::RationalCode<F> where alloc::vec::Vec<grs_codec::code::ProjectivePoint<F>>: core::panic::unwind_safe::UnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::UnwindSafe, core::option::Option<grs_codec::code::GrsCode<F>>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::rational::RationalWorkspace<F: fgf::field::FieldBuffer>
+impl<F: core::fmt::Debug + fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::rational::RationalWorkspace<F>
+pub fn ag_codes::rational::RationalWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::rational::RationalWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::rational::RationalWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::rational::RationalWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::rational::RationalWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::rational::RationalWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::rational::RationalWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::rational::RationalWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::panic::unwind_safe::UnwindSafe
+pub mod ag_codes::recover
+pub struct ag_codes::recover::RecoveryPlan<'a, C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+impl<'a, F: fgf::field::FieldBuffer> ag_codes::recover::RecoveryPlan<'a, ag_codes::code::DifferentialCode<F>>
+pub fn ag_codes::recover::RecoveryPlan<'a, ag_codes::code::DifferentialCode<F>>::recover_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut ag_codes::recover::RecoveryWorkspace<F>) -> core::result::Result<ag_codes::recover::RecoveryReport, ag_codes::error::Error>
+pub fn ag_codes::recover::RecoveryPlan<'a, ag_codes::code::DifferentialCode<F>>::workspace(&self) -> core::result::Result<ag_codes::recover::RecoveryWorkspace<F>, ag_codes::error::Error>
+impl<'a, F: fgf::field::FieldBuffer> ag_codes::recover::RecoveryPlan<'a, ag_codes::code::EvaluationCode<F>>
+pub fn ag_codes::recover::RecoveryPlan<'a, ag_codes::code::EvaluationCode<F>>::recover_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut ag_codes::recover::RecoveryWorkspace<F>) -> core::result::Result<ag_codes::recover::RecoveryReport, ag_codes::error::Error>
+pub fn ag_codes::recover::RecoveryPlan<'a, ag_codes::code::EvaluationCode<F>>::workspace(&self) -> core::result::Result<ag_codes::recover::RecoveryWorkspace<F>, ag_codes::error::Error>
+impl<'a, F: fgf::field::FieldBuffer> ag_codes::recover::RecoveryPlan<'a, ag_codes::rational::RationalCode<F>>
+pub fn ag_codes::recover::RecoveryPlan<'a, ag_codes::rational::RationalCode<F>>::recover_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut ag_codes::recover::RecoveryWorkspace<F>) -> core::result::Result<ag_codes::recover::RecoveryReport, ag_codes::error::Error>
+pub fn ag_codes::recover::RecoveryPlan<'a, ag_codes::rational::RationalCode<F>>::workspace(&self) -> core::result::Result<ag_codes::recover::RecoveryWorkspace<F>, ag_codes::error::Error>
+impl<C: linear_code::code::Code> ag_codes::recover::RecoveryPlan<'_, C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
+pub const fn ag_codes::recover::RecoveryPlan<'_, C>::check_surplus(&self) -> bool
+pub const fn ag_codes::recover::RecoveryPlan<'_, C>::code(&self) -> &C
+pub const fn ag_codes::recover::RecoveryPlan<'_, C>::filled(&self) -> usize
+pub fn ag_codes::recover::RecoveryPlan<'_, C>::information_set(&self) -> &[usize]
+impl<C> core::fmt::Debug for ag_codes::recover::RecoveryPlan<'_, C> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer, C: linear_code::code::Dimension + linear_code::code::Code
+pub fn ag_codes::recover::RecoveryPlan<'_, C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'a, C> core::marker::Freeze for ag_codes::recover::RecoveryPlan<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Freeze, RecoveryPlanInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Freeze
+impl<'a, C> core::marker::Send for ag_codes::recover::RecoveryPlan<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Send, RecoveryPlanInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Send
+impl<'a, C> core::marker::Sync for ag_codes::recover::RecoveryPlan<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Sync, RecoveryPlanInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Sync
+impl<'a, C> core::marker::Unpin for ag_codes::recover::RecoveryPlan<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::Unpin, RecoveryPlanInner<'a, <C as linear_code::code::Code>::Field>: core::marker::Unpin
+impl<'a, C> core::marker::UnsafeUnpin for ag_codes::recover::RecoveryPlan<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::marker::UnsafeUnpin, RecoveryPlanInner<'a, <C as linear_code::code::Code>::Field>: core::marker::UnsafeUnpin
+impl<'a, C> core::panic::unwind_safe::RefUnwindSafe for ag_codes::recover::RecoveryPlan<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::panic::unwind_safe::RefUnwindSafe, RecoveryPlanInner<'a, <C as linear_code::code::Code>::Field>: core::panic::unwind_safe::RefUnwindSafe
+impl<'a, C> core::panic::unwind_safe::UnwindSafe for ag_codes::recover::RecoveryPlan<'a, C> where <C as linear_code::code::Code>::Field: core::marker::Sized, &'a C: core::panic::unwind_safe::UnwindSafe, RecoveryPlanInner<'a, <C as linear_code::code::Code>::Field>: core::panic::unwind_safe::UnwindSafe
+pub struct ag_codes::recover::RecoveryReport
+impl ag_codes::recover::RecoveryReport
+pub const fn ag_codes::recover::RecoveryReport::filled(&self) -> usize
+impl core::clone::Clone for ag_codes::recover::RecoveryReport
+pub fn ag_codes::recover::RecoveryReport::clone(&self) -> Self
+impl core::clone::TrivialClone for ag_codes::recover::RecoveryReport
+impl core::cmp::Eq for ag_codes::recover::RecoveryReport
+pub fn ag_codes::recover::RecoveryReport::assert_fields_are_eq(&self)
+impl core::cmp::PartialEq for ag_codes::recover::RecoveryReport
+pub fn ag_codes::recover::RecoveryReport::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ag_codes::recover::RecoveryReport
+pub fn ag_codes::recover::RecoveryReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ag_codes::recover::RecoveryReport
+pub fn ag_codes::recover::RecoveryReport::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ag_codes::recover::RecoveryReport
+impl core::marker::StructuralPartialEq for ag_codes::recover::RecoveryReport
+impl core::marker::Freeze for ag_codes::recover::RecoveryReport
+impl core::marker::Send for ag_codes::recover::RecoveryReport
+impl core::marker::Sync for ag_codes::recover::RecoveryReport
+impl core::marker::Unpin for ag_codes::recover::RecoveryReport
+impl core::marker::UnsafeUnpin for ag_codes::recover::RecoveryReport
+impl core::panic::unwind_safe::RefUnwindSafe for ag_codes::recover::RecoveryReport
+impl core::panic::unwind_safe::UnwindSafe for ag_codes::recover::RecoveryReport
+pub struct ag_codes::recover::RecoveryWorkspace<F: fgf::field::FieldBuffer>
+impl<F: fgf::field::FieldBuffer> ag_codes::recover::RecoveryWorkspace<F>
+pub const fn ag_codes::recover::RecoveryWorkspace<F>::dimension(&self) -> usize
+pub const fn ag_codes::recover::RecoveryWorkspace<F>::length(&self) -> usize
+impl<F: core::fmt::Debug + fgf::field::FieldBuffer> core::fmt::Debug for ag_codes::recover::RecoveryWorkspace<F>
+pub fn ag_codes::recover::RecoveryWorkspace<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Freeze for ag_codes::recover::RecoveryWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Freeze, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Freeze + core::marker::Freeze, core::marker::PhantomData<fn() -> F>: core::marker::Freeze
+impl<F> core::marker::Send for ag_codes::recover::RecoveryWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Send, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Send + core::marker::Send, core::marker::PhantomData<fn() -> F>: core::marker::Send
+impl<F> core::marker::Sync for ag_codes::recover::RecoveryWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Sync, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Sync + core::marker::Sync, core::marker::PhantomData<fn() -> F>: core::marker::Sync
+impl<F> core::marker::Unpin for ag_codes::recover::RecoveryWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::Unpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::Unpin + core::marker::Unpin, core::marker::PhantomData<fn() -> F>: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ag_codes::recover::RecoveryWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::marker::UnsafeUnpin, alloc::vec::Vec<fgf::field::Elem<F>>: core::marker::UnsafeUnpin + core::marker::UnsafeUnpin, core::marker::PhantomData<fn() -> F>: core::marker::UnsafeUnpin
+impl<F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::recover::RecoveryWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::panic::unwind_safe::RefUnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::RefUnwindSafe + core::panic::unwind_safe::RefUnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::RefUnwindSafe
+impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::recover::RecoveryWorkspace<F> where core::option::Option<grs_codec::encode::Workspace<F>>: core::panic::unwind_safe::UnwindSafe, alloc::vec::Vec<fgf::field::Elem<F>>: core::panic::unwind_safe::UnwindSafe + core::panic::unwind_safe::UnwindSafe, core::marker::PhantomData<fn() -> F>: core::panic::unwind_safe::UnwindSafe
+# external re-exports
