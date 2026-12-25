@@ -1,6 +1,6 @@
 [package]
 name = "ag-codes"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.93"
 description = "Algebraic geometry codes C_L(D, G) and C_Omega(D, G) over finite fields: genus-0 GRS adaptation, multipoint curves, recursive towers, encoding, erasure recovery, ECP, Feng-Rao, GS, and KV decoding"
