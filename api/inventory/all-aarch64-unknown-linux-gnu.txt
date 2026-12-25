@@ -72,7 +72,9 @@ impl<F> core::panic::unwind_safe::UnwindSafe for ag_codes::code::DifferentialWor
 pub struct ag_codes::code::EvaluationCode<F: fgf::field::FieldBuffer>
 impl<F: fgf::field::FieldBuffer> ag_codes::code::EvaluationCode<F>
 pub fn ag_codes::code::EvaluationCode<F>::apery_encoder(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::encode::AperyEncoder<'_, F>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::apery_encoder_binary(&self, ag_codes::params::Limits) -> core::result::Result<ag_codes::encode::AperyEncoder<'_, F>, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
 pub fn ag_codes::code::EvaluationCode<F>::basis_encoder(&self) -> core::result::Result<ag_codes::encode::BasisEncoder<'_, Self>, ag_codes::error::Error>
+pub fn ag_codes::code::EvaluationCode<F>::basis_encoder_binary(&self) -> core::result::Result<ag_codes::encode::BasisEncoder<'_, Self>, ag_codes::error::Error> where F: fgf::field::binary::BinaryField
 pub fn ag_codes::code::EvaluationCode<F>::default_information_set(&self) -> core::result::Result<alloc::vec::Vec<usize>, ag_codes::error::Error>
 pub fn ag_codes::code::EvaluationCode<F>::designed_distance(&self) -> usize
 pub fn ag_codes::code::EvaluationCode<F>::divisor(&self) -> &funcfield::divisor::Divisor<F>
@@ -331,13 +333,13 @@ pub type ag_codes::encode::AperyEncoder<'_, F>::Workspace = ag_codes::encode::En
 pub fn ag_codes::encode::AperyEncoder<'_, F>::code(&self) -> &Self::Code
 pub fn ag_codes::encode::AperyEncoder<'_, F>::encode_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut Self::Workspace) -> core::result::Result<(), Self::Error>
 pub fn ag_codes::encode::AperyEncoder<'_, F>::encoder_workspace(&self) -> core::result::Result<Self::Workspace, Self::Error>
-impl<'a, F> core::marker::Freeze for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Freeze
-impl<'a, F> core::marker::Send for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Send
-impl<'a, F> core::marker::Sync for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Sync
-impl<'a, F> core::marker::Unpin for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Unpin
-impl<'a, F> core::marker::UnsafeUnpin for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::UnsafeUnpin
-impl<'a, F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::RefUnwindSafe
-impl<'a, F> core::panic::unwind_safe::UnwindSafe for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::UnwindSafe
+impl<'a, F> core::marker::Freeze for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Freeze, core::option::Option<alloc::boxed::Box<dyn HermitianFftDriver<F>>>: core::marker::Freeze
+impl<'a, F> core::marker::Send for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Send, core::option::Option<alloc::boxed::Box<dyn HermitianFftDriver<F>>>: core::marker::Send
+impl<'a, F> core::marker::Sync for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Sync, core::option::Option<alloc::boxed::Box<dyn HermitianFftDriver<F>>>: core::marker::Sync
+impl<'a, F> core::marker::Unpin for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::Unpin, core::option::Option<alloc::boxed::Box<dyn HermitianFftDriver<F>>>: core::marker::Unpin
+impl<'a, F> core::marker::UnsafeUnpin for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::marker::UnsafeUnpin, core::option::Option<alloc::boxed::Box<dyn HermitianFftDriver<F>>>: core::marker::UnsafeUnpin
+impl<'a, F> core::panic::unwind_safe::RefUnwindSafe for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::RefUnwindSafe, core::option::Option<alloc::boxed::Box<dyn HermitianFftDriver<F>>>: core::panic::unwind_safe::RefUnwindSafe
+impl<'a, F> core::panic::unwind_safe::UnwindSafe for ag_codes::encode::AperyEncoder<'a, F> where &'a ag_codes::code::EvaluationCode<F>: core::panic::unwind_safe::UnwindSafe, core::option::Option<alloc::boxed::Box<dyn HermitianFftDriver<F>>>: core::panic::unwind_safe::UnwindSafe
 pub struct ag_codes::encode::BasisEncoder<'a, C: linear_code::code::Code> where <C as linear_code::code::Code>::Field: fgf::field::FieldBuffer
 impl<'a, F: fgf::field::FieldBuffer> ag_codes::encode::BasisEncoder<'a, ag_codes::rational::RationalCode<F>>
 pub fn ag_codes::encode::BasisEncoder<'a, ag_codes::rational::RationalCode<F>>::extract_into(&self, &[fgf::field::Elem<F>], &mut [fgf::field::Elem<F>], &mut ag_codes::encode::EncodeWorkspace<F>) -> core::result::Result<(), ag_codes::error::Error>

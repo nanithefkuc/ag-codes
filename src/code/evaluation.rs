@@ -577,6 +577,23 @@ impl<F: FieldBuffer> EvaluationCode<F> {
         BasisEncoder::for_evaluation(self)
     }
 
+    /// Prepare a canonical basis encoder that uses a fibre-wise additive FFT
+    /// (`butterfly-fft`) for eligible binary Hermitian codes.
+    ///
+    /// Produces bit-for-bit identical codewords to [`Self::basis_encoder`] and
+    /// falls back transparently to dense packed-row encoding for non-Hermitian
+    /// binary curves or parameters below the FFT crossover.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::GeometryOverflow`] or [`Error::ReserveFailed`].
+    pub fn basis_encoder_binary(&self) -> Result<BasisEncoder<'_, Self>, Error>
+    where
+        F: fgf::binary::BinaryField,
+    {
+        BasisEncoder::for_evaluation_binary(self)
+    }
+
     /// Prepare the multiplicative one-point Apéry encoder for this code.
     ///
     /// # Errors
@@ -585,6 +602,24 @@ impl<F: FieldBuffer> EvaluationCode<F> {
     /// resource errors under `limits`.
     pub fn apery_encoder(&self, limits: Limits) -> Result<AperyEncoder<'_, F>, Error> {
         AperyEncoder::new(self, limits)
+    }
+
+    /// Prepare a multiplicative one-point Apéry encoder that uses a fibre-wise
+    /// additive FFT (`butterfly-fft`) for eligible binary Hermitian codes.
+    ///
+    /// Produces bit-for-bit identical codewords to [`Self::apery_encoder`] and
+    /// falls back transparently to dense packed-row encoding for non-Hermitian
+    /// binary curves or parameters below the FFT crossover.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::NotOnePoint`] if not a nonnegative one-point code, or
+    /// resource errors under `limits`.
+    pub fn apery_encoder_binary(&self, limits: Limits) -> Result<AperyEncoder<'_, F>, Error>
+    where
+        F: fgf::binary::BinaryField,
+    {
+        AperyEncoder::new_binary(self, limits)
     }
 
     /// Prepare an ordered systematic encoder for `information`.

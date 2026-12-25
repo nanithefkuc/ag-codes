@@ -3,6 +3,8 @@
 
 #[cfg(feature = "curve")]
 mod curve;
+#[cfg(feature = "curve")]
+mod hermitian_fft;
 mod rational;
 
 use alloc::boxed::Box;
@@ -31,6 +33,8 @@ pub struct EncodeWorkspace<F: FieldBuffer> {
     pub(crate) funcfield_eval: Option<funcfield::space::EvaluationWorkspace<F>>,
     #[cfg(feature = "curve")]
     pub(crate) packed_buf: Vec<u8>,
+    #[cfg(feature = "curve")]
+    pub(crate) fft_scratch: Option<hermitian_fft::HermitianFftScratch>,
     pub(crate) _marker: core::marker::PhantomData<fn() -> F>,
 }
 
@@ -176,6 +180,13 @@ where
 impl<'a, F: FieldBuffer> BasisEncoder<'a, EvaluationCode<F>> {
     pub(crate) fn for_evaluation(code: &'a EvaluationCode<F>) -> Result<Self, Error> {
         curve::basis_for_evaluation(code)
+    }
+
+    pub(crate) fn for_evaluation_binary(code: &'a EvaluationCode<F>) -> Result<Self, Error>
+    where
+        F: fgf::binary::BinaryField,
+    {
+        curve::basis_for_evaluation_binary(code)
     }
 }
 

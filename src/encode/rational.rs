@@ -27,6 +27,8 @@ impl<F: FieldBuffer> EncodeWorkspace<F> {
             funcfield_eval: None,
             #[cfg(feature = "curve")]
             packed_buf: alloc::vec::Vec::new(),
+            #[cfg(feature = "curve")]
+            fft_scratch: None,
             _marker: PhantomData,
         })
     }

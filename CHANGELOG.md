@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Optional `butterfly-fft` dependency behind feature `curve` and additive
+  `EvaluationCode::basis_encoder_binary` /
+  `EvaluationCode::apery_encoder_binary` constructors for fibre-wise additive
+  FFT encoding of binary Hermitian codes.
+  [#2](https://github.com/nanithefkuc/ag-codes/issues/2).
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

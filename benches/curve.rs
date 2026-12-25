@@ -11,7 +11,7 @@ use ag_codes::decode::{EcpDecoder, FengRaoDecoder};
 use ag_codes::list::{GsDecoder, KvAssignment, KvBudget, KvConfig, KvDecoder};
 use ag_codes::params::Limits;
 use criterion::{Criterion, criterion_group, criterion_main};
-use fgf::binary::Polynomial as BinaryPoly;
+use fgf::binary::{AES, Polynomial as BinaryPoly};
 use fgf::{Elem, FieldBuffer, FieldElem, FiniteField, ops};
 use linear_code::code::{Code, Dimension, Encoder};
 use linear_code::decode::UniqueDecoder;
@@ -20,6 +20,8 @@ use softmetric::qary::QarySlab;
 type Gf4 = FiniteField<2, 2, BinaryPoly<0x7>>;
 type Gf8 = FiniteField<2, 3, BinaryPoly<0xB>>;
 type Gf16 = FiniteField<2, 4, BinaryPoly<0x13>>;
+type Gf64 = FiniteField<2, 6, BinaryPoly<0x43>>;
+type Gf256 = FiniteField<2, 8, BinaryPoly<AES>>;
 
 fn e<F: FieldBuffer>(i: u128) -> Elem<F> {
     Elem::<F>::from_index(i).expect("idx")
@@ -112,10 +114,12 @@ fn bench_hermitian_gf4(c: &mut Criterion) {
 
 fn bench_hermitian_gf16(c: &mut Criterion) {
     eprintln!(
-        "ag-codes curve bench: host_backend={} gf16={} gf8={}",
+        "ag-codes curve bench: host_backend={} gf16={} gf8={} gf64={} gf256={}",
         fgf::backend().name(),
         fgf::backend_for::<Gf16>().name(),
         fgf::backend_for::<Gf8>().name(),
+        fgf::backend_for::<Gf64>().name(),
+        fgf::backend_for::<Gf256>().name(),
     );
     let lim = Limits::default();
     let eval = hermitian_evaluation::<Gf16>(24, lim).unwrap();
@@ -126,8 +130,12 @@ fn bench_hermitian_gf16(c: &mut Criterion) {
 
     let e_basis = eval.basis_encoder().unwrap();
     let mut eb_ws = e_basis.encoder_workspace().unwrap();
+    let e_basis_bin = eval.basis_encoder_binary().unwrap();
+    let mut ebb_ws = e_basis_bin.encoder_workspace().unwrap();
     let e_apery = eval.apery_encoder(lim).unwrap();
     let mut ea_ws = e_apery.encoder_workspace().unwrap();
+    let e_apery_bin = eval.apery_encoder_binary(lim).unwrap();
+    let mut eab_ws = e_apery_bin.encoder_workspace().unwrap();
     let e_info = eval.default_information_set().unwrap();
     let e_sys = eval.systematic(&e_info).unwrap();
     let mut es_ws = e_sys.encoder_workspace().unwrap();
@@ -145,6 +153,16 @@ fn bench_hermitian_gf16(c: &mut Criterion) {
     let mut cw_d = vec![Elem::<Gf16>::ZERO; n];
     let mut out = vec![Elem::<Gf16>::ZERO; n];
     e_basis.encode_into(&msg_e, &mut cw_e, &mut eb_ws).unwrap();
+    e_basis_bin
+        .encode_into(&msg_e, &mut out, &mut ebb_ws)
+        .unwrap();
+    assert_eq!(out, cw_e);
+    e_apery.encode_into(&msg_e, &mut out, &mut ea_ws).unwrap();
+    let mut cw_a = out.clone();
+    e_apery_bin
+        .encode_into(&msg_e, &mut cw_a, &mut eab_ws)
+        .unwrap();
+    assert_eq!(cw_a, out);
     d_basis.encode_into(&msg_d, &mut cw_d, &mut db_ws).unwrap();
 
     // Deterministic 3-error (within ECP radius) and 5-error (within Feng-Rao radius)
@@ -206,10 +224,26 @@ fn bench_hermitian_gf16(c: &mut Criterion) {
             black_box(&out);
         });
     });
+    group.bench_function("eval_basis_encode_binary", |b| {
+        b.iter(|| {
+            e_basis_bin
+                .encode_into(black_box(&msg_e), &mut out, &mut ebb_ws)
+                .unwrap();
+            black_box(&out);
+        });
+    });
     group.bench_function("eval_apery_encode", |b| {
         b.iter(|| {
             e_apery
                 .encode_into(black_box(&msg_e), &mut out, &mut ea_ws)
+                .unwrap();
+            black_box(&out);
+        });
+    });
+    group.bench_function("eval_apery_encode_binary", |b| {
+        b.iter(|| {
+            e_apery_bin
+                .encode_into(black_box(&msg_e), &mut out, &mut eab_ws)
                 .unwrap();
             black_box(&out);
         });
@@ -353,10 +387,93 @@ fn bench_hermitian_list_and_suzuki(c: &mut Criterion) {
     group.finish();
 }
 
+fn bench_hermitian_large_encoders<F: fgf::binary::BinaryField + FieldBuffer>(
+    c: &mut Criterion,
+    group_name: &str,
+    degree: usize,
+    modulus_minus_one: usize,
+) {
+    let lim = Limits::default();
+    let eval = hermitian_evaluation::<F>(degree, lim).unwrap();
+    let n = eval.length();
+    let k = eval.dimension();
+
+    let e_basis = eval.basis_encoder().unwrap();
+    let mut eb_ws = e_basis.encoder_workspace().unwrap();
+    let e_basis_bin = eval.basis_encoder_binary().unwrap();
+    let mut ebb_ws = e_basis_bin.encoder_workspace().unwrap();
+    let e_apery = eval.apery_encoder(lim).unwrap();
+    let mut ea_ws = e_apery.encoder_workspace().unwrap();
+    let e_apery_bin = eval.apery_encoder_binary(lim).unwrap();
+    let mut eab_ws = e_apery_bin.encoder_workspace().unwrap();
+
+    let msg: Vec<Elem<F>> = (0..k)
+        .map(|i| e(((i % modulus_minus_one) + 1) as u128))
+        .collect();
+    let mut ref_b = vec![Elem::<F>::ZERO; n];
+    let mut ref_a = vec![Elem::<F>::ZERO; n];
+    let mut out = vec![Elem::<F>::ZERO; n];
+    e_basis.encode_into(&msg, &mut ref_b, &mut eb_ws).unwrap();
+    e_basis_bin
+        .encode_into(&msg, &mut out, &mut ebb_ws)
+        .unwrap();
+    assert_eq!(out, ref_b);
+    e_apery.encode_into(&msg, &mut ref_a, &mut ea_ws).unwrap();
+    e_apery_bin
+        .encode_into(&msg, &mut out, &mut eab_ws)
+        .unwrap();
+    assert_eq!(out, ref_a);
+
+    let mut group = c.benchmark_group(group_name);
+    group.bench_function("eval_basis_encode", |b| {
+        b.iter(|| {
+            e_basis
+                .encode_into(black_box(&msg), &mut out, &mut eb_ws)
+                .unwrap();
+            black_box(&out);
+        });
+    });
+    group.bench_function("eval_basis_encode_binary", |b| {
+        b.iter(|| {
+            e_basis_bin
+                .encode_into(black_box(&msg), &mut out, &mut ebb_ws)
+                .unwrap();
+            black_box(&out);
+        });
+    });
+    group.bench_function("eval_apery_encode", |b| {
+        b.iter(|| {
+            e_apery
+                .encode_into(black_box(&msg), &mut out, &mut ea_ws)
+                .unwrap();
+            black_box(&out);
+        });
+    });
+    group.bench_function("eval_apery_encode_binary", |b| {
+        b.iter(|| {
+            e_apery_bin
+                .encode_into(black_box(&msg), &mut out, &mut eab_ws)
+                .unwrap();
+            black_box(&out);
+        });
+    });
+    group.finish();
+}
+
+fn bench_hermitian_gf64(c: &mut Criterion) {
+    bench_hermitian_large_encoders::<Gf64>(c, "hermitian_gf64_n512_m256", 256, 63);
+}
+
+fn bench_hermitian_gf256(c: &mut Criterion) {
+    bench_hermitian_large_encoders::<Gf256>(c, "hermitian_gf256_n4096_m1024", 1024, 255);
+}
+
 criterion_group!(
     benches,
     bench_hermitian_gf4,
     bench_hermitian_gf16,
+    bench_hermitian_gf64,
+    bench_hermitian_gf256,
     bench_hermitian_list_and_suzuki
 );
 criterion_main!(benches);
