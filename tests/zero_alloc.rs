@@ -31,6 +31,8 @@ use softmetric::qary::QarySlab;
 #[cfg(feature = "curve")]
 type Gf4 = FiniteField<2, 2, BinaryPoly<0x7>>;
 type Gf16 = FiniteField<2, 4, BinaryPoly<0x13>>;
+#[cfg(feature = "curve")]
+type Gf64 = FiniteField<2, 6, BinaryPoly<0x43>>;
 type Gf256 = FiniteField<2, 8, BinaryPoly<AES>>;
 
 struct CountingAllocator;
@@ -261,8 +263,12 @@ fn curve_steady_state_zero_alloc() {
     // Encoders & workspaces
     let e_basis = eval.basis_encoder().expect("eb");
     let mut eb_ws = e_basis.encoder_workspace().expect("ebws");
+    let e_basis_bin = eval.basis_encoder_binary().expect("ebb");
+    let mut ebb_ws = e_basis_bin.encoder_workspace().expect("ebbws");
     let e_apery = eval.apery_encoder(lim).expect("ea");
     let mut ea_ws = e_apery.encoder_workspace().expect("eaws");
+    let e_apery_bin = eval.apery_encoder_binary(lim).expect("eab");
+    let mut eab_ws = e_apery_bin.encoder_workspace().expect("eabws");
     let e_info = eval.default_information_set().expect("einfo");
     let e_sys = eval.systematic(&e_info).expect("es");
     let mut es_ws = e_sys.encoder_workspace().expect("esws");
@@ -310,6 +316,12 @@ fn curve_steady_state_zero_alloc() {
     e_basis
         .encode_into(&msg_e, &mut cw_e, &mut eb_ws)
         .expect("warm e");
+    e_basis_bin
+        .encode_into(&msg_e, &mut out_e, &mut ebb_ws)
+        .expect("warm eb");
+    e_apery_bin
+        .encode_into(&msg_e, &mut out_e, &mut eab_ws)
+        .expect("warm ea");
     d_basis
         .encode_into(&msg_d, &mut cw_d, &mut db_ws)
         .expect("warm d");
@@ -422,14 +434,44 @@ fn curve_steady_state_zero_alloc() {
             .expect("warm kv4 sparse");
     }
 
+    // Warm binary FFT encoders on Hermitian over GF(64) (n = 512, m = 256).
+    warm_field::<Gf64>();
+    let eval64 = hermitian_evaluation::<Gf64>(256, lim).expect("herm64");
+    let e64_basis_bin = eval64.basis_encoder_binary().expect("e64bb");
+    let mut e64bb_ws = e64_basis_bin.encoder_workspace().expect("e64bbws");
+    let e64_apery_bin = eval64.apery_encoder_binary(lim).expect("e64ab");
+    let mut e64ab_ws = e64_apery_bin.encoder_workspace().expect("e64abws");
+    let msg64: Vec<Elem<Gf64>> = (0..eval64.dimension())
+        .map(|i| e(((i % 63) + 1) as u128))
+        .collect();
+    let mut out64 = vec![Elem::<Gf64>::ZERO; eval64.length()];
+    e64_basis_bin
+        .encode_into(&msg64, &mut out64, &mut e64bb_ws)
+        .expect("warm e64bb");
+    e64_apery_bin
+        .encode_into(&msg64, &mut out64, &mut e64ab_ws)
+        .expect("warm e64ab");
+
     assert_eq!(
         count_global_allocs(&guard, || {
             e_basis
                 .encode_into(&msg_e, &mut cw_e, &mut eb_ws)
                 .expect("eb");
+            e_basis_bin
+                .encode_into(&msg_e, &mut out_e, &mut ebb_ws)
+                .expect("ebb");
             e_apery
                 .encode_into(&msg_e, &mut out_e, &mut ea_ws)
                 .expect("ea");
+            e_apery_bin
+                .encode_into(&msg_e, &mut out_e, &mut eab_ws)
+                .expect("eab");
+            e64_basis_bin
+                .encode_into(&msg64, &mut out64, &mut e64bb_ws)
+                .expect("e64bb");
+            e64_apery_bin
+                .encode_into(&msg64, &mut out64, &mut e64ab_ws)
+                .expect("e64ab");
             e_sys
                 .encode_into(&msg_e, &mut out_e, &mut es_ws)
                 .expect("es");

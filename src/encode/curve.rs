@@ -1,15 +1,20 @@
 //! Curve [`BasisEncoder`], [`AperyEncoder`], and [`SystematicEncoder`]
 //! implementations (`curve`) with proven zero-allocation steady-state execution (`A4`).
 
+use alloc::boxed::Box;
 use alloc::vec::Vec;
 use core::fmt;
 use core::marker::PhantomData;
 
+use fgf::binary::BinaryField;
 use fgf::{Elem, FieldBuffer};
 use funcfield::space::EvaluationWorkspace as FfEvalWorkspace;
 use linear_code::code::{Code, Dimension, Encoder};
 
 use crate::code::{DifferentialCode, EvaluationCode};
+use crate::encode::hermitian_fft::{
+    HermitianFftDriver, HermitianFftEncoder, HermitianFftScratch, HermitianScratchSizes,
+};
 use crate::encode::{
     BasisEncoder, BasisEncoderInner, EncodeWorkspace, SystematicEncoder, SystematicEncoderInner,
 };
@@ -24,6 +29,7 @@ use crate::params::Limits;
 pub(crate) struct EvaluationBasisInner<'a, F: FieldBuffer> {
     pub(crate) code: &'a EvaluationCode<F>,
     pub(crate) packed_rows: Vec<Vec<u8>>,
+    pub(crate) fft: Option<Box<dyn HermitianFftDriver<F>>>,
 }
 
 pub(crate) struct DifferentialBasisInner<'a, F: FieldBuffer> {
@@ -48,8 +54,58 @@ fn curve_workspace<F: FieldBuffer>(
         rational: None,
         funcfield_eval,
         packed_buf: try_vec_elem(0u8, packed_bytes, "encode workspace packed buffer")?,
+        fft_scratch: None,
         _marker: PhantomData,
     })
+}
+
+fn fft_workspace<F: FieldBuffer>(
+    length: usize,
+    dimension: usize,
+    sizes: HermitianScratchSizes,
+) -> Result<EncodeWorkspace<F>, Error> {
+    Ok(EncodeWorkspace {
+        length,
+        dimension,
+        rational: None,
+        funcfield_eval: None,
+        packed_buf: Vec::new(),
+        fft_scratch: Some(HermitianFftScratch {
+            y_pre: try_vec_elem(0u8, sizes.y_pre, "hermitian fft y_pre scratch")?,
+            x_buf: try_vec_elem(0u8, sizes.x_buf, "hermitian fft x_buf scratch")?,
+            y_buf: try_vec_elem(0u8, sizes.y_buf, "hermitian fft y_buf scratch")?,
+            conv: try_vec_elem(0u8, sizes.conv, "hermitian fft conv scratch")?,
+        }),
+        _marker: PhantomData,
+    })
+}
+
+#[track_caller]
+fn check_fft_workspace<'a, F: FieldBuffer>(
+    op: &'static str,
+    ws: &'a mut EncodeWorkspace<F>,
+    length: usize,
+    dimension: usize,
+    sizes: HermitianScratchSizes,
+) -> &'a mut HermitianFftScratch {
+    assert!(
+        ws.length == length && ws.dimension == dimension,
+        "{op}: workspace geometry ({}, {}) does not match code geometry ({length}, {dimension})",
+        ws.length,
+        ws.dimension
+    );
+    let scratch = ws
+        .fft_scratch
+        .as_mut()
+        .unwrap_or_else(|| panic!("{op}: workspace was not prepared for binary FFT encoding"));
+    assert!(
+        scratch.y_pre.len() == sizes.y_pre
+            && scratch.x_buf.len() == sizes.x_buf
+            && scratch.y_buf.len() == sizes.y_buf
+            && scratch.conv.len() == sizes.conv,
+        "{op}: binary FFT workspace scratch sizes do not match encoder"
+    );
+    scratch
 }
 
 #[track_caller]
@@ -82,8 +138,34 @@ pub(crate) fn basis_for_evaluation<F: FieldBuffer>(
     };
     Ok(BasisEncoder {
         code,
-        inner: BasisEncoderInner::Evaluation(EvaluationBasisInner { code, packed_rows }),
+        inner: BasisEncoderInner::Evaluation(EvaluationBasisInner {
+            code,
+            packed_rows,
+            fft: None,
+        }),
     })
+}
+
+pub(crate) fn basis_for_evaluation_binary<F: BinaryField + FieldBuffer>(
+    code: &EvaluationCode<F>,
+) -> Result<BasisEncoder<'_, EvaluationCode<F>>, Error> {
+    let basis = code.space().basis();
+    if let Some(fft) = HermitianFftEncoder::try_new(
+        code,
+        code.independent_basis_indices()
+            .iter()
+            .map(|&idx| &basis[idx]),
+    ) {
+        return Ok(BasisEncoder {
+            code,
+            inner: BasisEncoderInner::Evaluation(EvaluationBasisInner {
+                code,
+                packed_rows: Vec::new(),
+                fft: Some(fft),
+            }),
+        });
+    }
+    basis_for_evaluation(code)
 }
 
 pub(crate) fn basis_for_differential<F: FieldBuffer>(
@@ -109,6 +191,16 @@ impl<F: FieldBuffer> Encoder for BasisEncoder<'_, EvaluationCode<F>> {
     }
 
     fn encoder_workspace(&self) -> Result<Self::Workspace, Self::Error> {
+        let BasisEncoderInner::Evaluation(inner) = &self.inner else {
+            unreachable!("EvaluationCode BasisEncoder uses Evaluation inner");
+        };
+        if let Some(fft) = &inner.fft {
+            return fft_workspace(
+                self.code.length(),
+                self.code.dimension(),
+                fft.scratch_sizes(),
+            );
+        }
         curve_workspace(
             self.code.length(),
             self.code.dimension(),
@@ -137,14 +229,25 @@ impl<F: FieldBuffer> Encoder for BasisEncoder<'_, EvaluationCode<F>> {
             "BasisEncoder::encode_into: output length {} does not match code length {n}",
             out.len()
         );
+        let BasisEncoderInner::Evaluation(inner) = &self.inner else {
+            unreachable!("EvaluationCode BasisEncoder uses Evaluation inner");
+        };
+        if let Some(fft) = &inner.fft {
+            let scratch = check_fft_workspace(
+                "BasisEncoder::encode_into",
+                workspace,
+                n,
+                k,
+                fft.scratch_sizes(),
+            );
+            fft.encode_into(message, out, scratch);
+            return Ok(());
+        }
         check_curve_workspace("BasisEncoder::encode_into", workspace, n, k);
         if k == 0 {
             out.fill(Elem::<F>::ZERO);
             return Ok(());
         }
-        let BasisEncoderInner::Evaluation(inner) = &self.inner else {
-            unreachable!("EvaluationCode BasisEncoder uses Evaluation inner");
-        };
         if inner.code.is_evaluation_injective() {
             let ff_ws = workspace
                 .funcfield_eval
@@ -220,6 +323,7 @@ pub struct AperyEncoder<'a, F: FieldBuffer> {
     code: &'a EvaluationCode<F>,
     independent_indices: Vec<usize>,
     packed_rows: Vec<Vec<u8>>,
+    fft: Option<Box<dyn HermitianFftDriver<F>>>,
 }
 
 impl<F: FieldBuffer> fmt::Debug for AperyEncoder<'_, F> {
@@ -253,6 +357,59 @@ impl<'a, F: FieldBuffer> AperyEncoder<'a, F> {
             code,
             independent_indices,
             packed_rows,
+            fft: None,
+        })
+    }
+
+    pub(crate) fn new_binary(code: &'a EvaluationCode<F>, limits: Limits) -> Result<Self, Error>
+    where
+        F: BinaryField,
+    {
+        let op = code.one_point_basis(limits)?;
+        let apery_basis = op.apery_basis();
+        if code.dimension() > 0
+            && code.is_evaluation_injective()
+            && let Some(fft) = HermitianFftEncoder::try_new(code, apery_basis.iter())
+        {
+            debug_assert_eq!(apery_basis.len(), code.dimension());
+            return Ok(Self {
+                code,
+                independent_indices: (0..apery_basis.len()).collect(),
+                packed_rows: Vec::new(),
+                fft: Some(fft),
+            });
+        }
+        let table = op
+            .to_evaluation_table(code.places(), limits.to_funcfield_limits())
+            .map_err(map_funcfield_error)?;
+        let full_apery = crate::matrix_util::eval_table_to_matrix(&table)?;
+        let (independent_indices, generator) = if code.dimension() == 0 {
+            (Vec::new(), full_apery)
+        } else if code.is_evaluation_injective() {
+            ((0..full_apery.rows()).collect(), full_apery)
+        } else {
+            let rows = lex_independent_rows(&full_apery)?;
+            let restricted = restrict_rows(&full_apery, &rows)?;
+            (rows, restricted)
+        };
+        debug_assert_eq!(independent_indices.len(), code.dimension());
+        if let Some(fft) = HermitianFftEncoder::try_new(
+            code,
+            independent_indices.iter().map(|&idx| &apery_basis[idx]),
+        ) {
+            return Ok(Self {
+                code,
+                independent_indices,
+                packed_rows: Vec::new(),
+                fft: Some(fft),
+            });
+        }
+        let packed_rows = pack_matrix_rows(&generator)?;
+        Ok(Self {
+            code,
+            independent_indices,
+            packed_rows,
+            fft: None,
         })
     }
 
@@ -274,6 +431,13 @@ impl<F: FieldBuffer> Encoder for AperyEncoder<'_, F> {
     }
 
     fn encoder_workspace(&self) -> Result<Self::Workspace, Self::Error> {
+        if let Some(fft) = &self.fft {
+            return fft_workspace(
+                self.code.length(),
+                self.code.dimension(),
+                fft.scratch_sizes(),
+            );
+        }
         curve_workspace(self.code.length(), self.code.dimension(), false)
     }
 
@@ -298,6 +462,17 @@ impl<F: FieldBuffer> Encoder for AperyEncoder<'_, F> {
             "AperyEncoder::encode_into: output length {} does not match code length {n}",
             out.len()
         );
+        if let Some(fft) = &self.fft {
+            let scratch = check_fft_workspace(
+                "AperyEncoder::encode_into",
+                workspace,
+                n,
+                k,
+                fft.scratch_sizes(),
+            );
+            fft.encode_into(message, out, scratch);
+            return Ok(());
+        }
         check_curve_workspace("AperyEncoder::encode_into", workspace, n, k);
         if k == 0 {
             out.fill(Elem::<F>::ZERO);

@@ -34,6 +34,7 @@ std = [
     "order-domain?/std",
     "key-equation-engine?/std",
     "fengrao-engine?/std",
+    "butterfly-fft?/std",
 ]
 simd = [
     "std",
@@ -48,6 +49,7 @@ simd = [
     "order-domain?/simd",
     "key-equation-engine?/simd",
     "fengrao-engine?/simd",
+    "butterfly-fft?/simd",
 ]
 simd512 = [
     "simd",
@@ -62,6 +64,7 @@ simd512 = [
     "order-domain?/simd512",
     "key-equation-engine?/simd512",
     "fengrao-engine?/simd512",
+    "butterfly-fft?/simd512",
 ]
 matrix = [
     "linear-code/matrix",
@@ -70,6 +73,7 @@ matrix = [
 ]
 curve = [
     "matrix",
+    "dep:butterfly-fft",
     "dep:funcfield",
     "dep:order-domain",
     "dep:key-equation-engine",
@@ -93,6 +97,7 @@ grs-codec = { version = "0.1.0", default-features = false }
 gs-engine = { version = "0.2.1", default-features = false }
 
 gfm = { version = "2.3.0", default-features = false, optional = true }
+butterfly-fft = { version = "2.1.0", default-features = false, optional = true }
 funcfield = { version = "0.1.1", default-features = false, optional = true }
 order-domain = { version = "0.1.1", default-features = false, optional = true }
 key-equation-engine = { version = "0.1.1", default-features = false, optional = true }
