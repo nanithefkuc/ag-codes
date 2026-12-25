@@ -101,7 +101,7 @@ jobs:
         run: |
           cargo tree --depth 1 -e normal --features curve --prefix none --format '{p}' \
             | tail -n +2 | awk '{print $1}' | LC_ALL=C sort > deps-curve.txt
-          diff <(printf '%s\n' fengrao-engine fgf funcfield gfm grs-codec gs-engine key-equation-engine linear-code order-domain poly-ring softmetric) deps-curve.txt
+          diff <(printf '%s\n' butterfly-fft fengrao-engine fgf funcfield gfm grs-codec gs-engine key-equation-engine linear-code order-domain poly-ring softmetric) deps-curve.txt
       - name: parallel does not activate curve
         run: |
           cargo tree --depth 1 -e normal --features parallel --prefix none --format '{p}' \
